@@ -19,7 +19,7 @@ export default function CoursesPage() {
     setExpanded((current) =>
       current.includes(slug)
         ? current.filter((item) => item !== slug)
-        : [...current, slug]
+        : [...current, slug],
     );
   };
 
@@ -31,7 +31,7 @@ export default function CoursesPage() {
 
   const totalCourseEntries = learningPaths.reduce(
     (total, path) => total + path.courses.length,
-    0
+    0,
   );
 
   return (
@@ -85,7 +85,11 @@ export default function CoursesPage() {
             className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-500 hover:bg-slate-50 sm:self-auto"
           >
             {allExpanded ? "Collapse all" : "Expand all"}
-            {allExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            {allExpanded ? (
+              <ChevronUp className="h-4 w-4" />
+            ) : (
+              <ChevronDown className="h-4 w-4" />
+            )}
           </button>
         </div>
 
