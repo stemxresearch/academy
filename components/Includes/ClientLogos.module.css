@@ -1,0 +1,82 @@
+.logosContainer {
+  position: relative;          /* ✅ anchor for ::before/::after */
+  width: 100%;
+  overflow: hidden;
+}
+
+.logosInner {
+  display: flex;
+  align-items: center;
+}
+
+/* Pause on hover — only when the class is applied */
+.pauseOnHover:hover .logosTrack {
+  animation-play-state: paused;
+}
+
+/* Left/right fade masks */
+.logosContainer::before,
+.logosContainer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 10%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.logosContainer::before {
+  left: 0;
+  background: linear-gradient(to right, white, transparent);
+}
+
+.logosContainer::after {
+  right: 0;
+  background: linear-gradient(to left, white, transparent);
+}
+
+.logosTrack {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 100%;
+  width: max-content;          /* ✅ guarantees -50% = one loop */
+  gap: 2rem;                   /* ✅ consistent spacing, no seam jump */
+}
+
+/* Animation speeds */
+.logosTrackSlow   { animation: scroll 60s linear infinite; }
+.logosTrackNormal { animation: scroll 40s linear infinite; }
+.logosTrackFast   { animation: scroll 20s linear infinite; }
+
+@keyframes scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.logoItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  filter: grayscale(0);
+  transition: filter 0.3s ease;
+}
+
+.logoItem:hover {
+  filter: grayscale(100%);
+}
+
+.logoImage {
+  object-fit: contain;
+  max-height: 3rem;
+  width: auto;                 /* ✅ preserve aspect ratio */
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .logoImage {
+    max-height: 4rem;
+  }
+}
