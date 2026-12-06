@@ -18,7 +18,7 @@ export const learningAreas = [
       "Master the professional tools, environments and workflows used in modern software development.",
     icon: Terminal,
     courses: "Linux, Git, Bash, Figma",
-    href: "/courses/software-development-tools",
+    href: "/learning-path/software-development-tools",
   },
   {
     number: "02",
@@ -27,7 +27,7 @@ export const learningAreas = [
       "Develop strong programming foundations through practical, structured engineering instruction.",
     icon: Code2,
     courses: "Python, SQL",
-    href: "/courses/programming-languages",
+    href: "/learning-path/programming-languages",
   },
   {
     number: "03",
@@ -36,7 +36,7 @@ export const learningAreas = [
       "Build the foundations of modern web interfaces using industry-standard web technologies.",
     icon: Monitor,
     courses: "HTML, CSS, Tailwind, JavaScript, TypeScript",
-    href: "/courses/modern-web-development-foundations",
+    href: "/learning-path/modern-web-development-foundations",
   },
   {
     number: "04",
@@ -45,7 +45,7 @@ export const learningAreas = [
       "Engineer responsive, maintainable and type-safe frontend applications and interfaces.",
     icon: Layers3,
     courses: "React, Next.js",
-    href: "/courses/frontend-engineering",
+    href: "/learning-path/frontend-engineering",
   },
   {
     number: "05",
@@ -54,7 +54,7 @@ export const learningAreas = [
       "Design secure, reliable and high-performance backend services and API platforms.",
     icon: Server,
     courses: "FastAPI, Django, Node.js",
-    href: "/courses/backend-engineering",
+    href: "/learning-path/backend-engineering",
   },
   {
     number: "06",
@@ -63,7 +63,7 @@ export const learningAreas = [
       "Build, automate, deploy and operate production-grade software infrastructure.",
     icon: Cloud,
     courses: "Docker, Kubernetes, AWS, Terraform",
-    href: "/courses/cloud-devops-and-infrastructure",
+    href: "/learning-path/cloud-devops-and-infrastructure",
   },
   {
     number: "07",
@@ -72,7 +72,7 @@ export const learningAreas = [
       "Bring frontend, backend, databases and infrastructure together to engineer complete software products.",
     icon: Network,
     courses: "FastAPI, Next.js, PostgreSQL, AWS",
-    href: "/courses/fullstack-engineering",
+    href: "/learning-path/fullstack-engineering",
   },
   {
     number: "08",
@@ -81,7 +81,7 @@ export const learningAreas = [
       "Build cross-platform mobile applications for Android and iOS using modern development frameworks.",
     icon: Smartphone,
     courses: "Flutter, Dart, React Native, Expo",
-    href: "/courses/mobile-application-engineering",
+    href: "/learning-path/mobile-application-engineering",
   },
   {
     number: "09",
@@ -90,6 +90,6 @@ export const learningAreas = [
       "Engineer reusable software libraries, developer tools and production-ready SDKs.",
     icon: Database,
     courses: "Python Packages, Python SDKs",
-    href: "/courses/software-libraries-and-sdks",
+    href: "/learning-path/software-libraries-and-sdks",
   },
 ];

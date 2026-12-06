@@ -105,7 +105,7 @@ export default async function LearningPathPage({ params }: PageProps) {
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
             <Link href="/" className="transition hover:text-slate-900">Home</Link>
             <ChevronRight className="h-4 w-4" />
-            <Link href="/courses" className="transition hover:text-slate-900">Learning Paths</Link>
+            <Link href="/learning-paths" className="transition hover:text-slate-900">Learning Paths</Link>
             <ChevronRight className="h-4 w-4" />
             <span className="font-medium text-slate-900">{path.title}</span>
           </nav>
@@ -114,9 +114,9 @@ export default async function LearningPathPage({ params }: PageProps) {
 
       {/* Hero with background image */}
       <section className="relative isolate overflow-hidden bg-slate-950 text-white">
-        <Image src={path.heroImage} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-center" unoptimized />
+        <Image src={path.heroImage} alt="" fill preload sizes="100vw" className="-z-20 object-cover object-center" unoptimized />
         <div className="absolute inset-0 -z-10 bg-slate-950/80" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/30" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-slate-950 via-slate-950/85 to-slate-950/30" />
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32">
           <div className="max-w-4xl">
             <div className="mb-7 flex flex-wrap items-center gap-3">
@@ -215,7 +215,7 @@ export default async function LearningPathPage({ params }: PageProps) {
           {path.trainers.map((trainer) => (
             <article key={trainer.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
               <div className="grid sm:grid-cols-[190px_minmax(0,1fr)]">
-                <div className="relative min-h-[230px] bg-slate-100">
+                <div className="relative min-h-57.5 bg-slate-100">
                   <Image src={trainer.image} alt={trainer.name} fill sizes="(max-width: 640px) 100vw, 190px" className="object-cover" unoptimized />
                 </div>
                 <div className="p-6">
@@ -312,7 +312,7 @@ export default async function LearningPathPage({ params }: PageProps) {
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-64">
             <Link href={path.details.registration} className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-4 text-sm font-bold text-slate-950 transition hover:bg-slate-200">Register for Programme <ArrowRight className="h-4 w-4" /></Link>
             <Link href={path.details.inquiry} className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10">Request Programme Information</Link>
-            <Link href="/courses" className="mt-2 inline-flex items-center justify-center gap-2 text-sm font-medium text-slate-400 transition hover:text-white"><ArrowLeft className="h-4 w-4" />Explore Other Learning Paths</Link>
+            <Link href="/learning-paths" className="mt-2 inline-flex items-center justify-center gap-2 text-sm font-medium text-slate-400 transition hover:text-white"><ArrowLeft className="h-4 w-4" />Explore Other Learning Paths</Link>
           </div>
         </div>
       </section>

@@ -149,7 +149,7 @@ export default function CoursesPage() {
                             <p className="mt-3 text-sm leading-7 text-slate-600">{path.capstone}</p>
                           </div>
                         )}
-                        <Link href={`/courses/${path.slug}`} className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">
+                        <Link href={`/learning-path/${path.slug}`} className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">
                           Explore Learning Path <ArrowRight className="h-4 w-4" />
                         </Link>
                       </aside>
