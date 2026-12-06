@@ -41,7 +41,10 @@ export interface LearningPath {
   companies: CompanyLogo[];
 }
 
-const baseLearningPaths: Omit<LearningPath, "heroImage" | "details" | "trainers" | "companies">[] = [
+const baseLearningPaths: Omit<
+  LearningPath,
+  "heroImage" | "details" | "trainers" | "companies"
+>[] = [
   {
     slug: "python-scientific-data-applications",
     number: "01",
@@ -53,12 +56,57 @@ const baseLearningPaths: Omit<LearningPath, "heroImage" | "details" | "trainers"
       "Develop professional Python programming skills and apply them to numerical and scientific computing, data management, exploratory data analysis, data visualization and automated reporting.",
     courses: [
       "Python Programming: Writing Clean, Efficient and Maintainable Code",
-      "Numerical Computing and Scientific Computing with Python",
-      "Data Management and Exploratory Data Analysis with Python and Pandas",
+      "Array Computing and Linear Algebra with NumPy",
+      "Data Preparation and Preparation with Pandas",
+      "Applied Statistical Analysis and Predictive Modelling",
       "Data Visualization with Python, Matplotlib and Seaborn",
     ],
     outcome:
       "Equip learners to write clean, efficient and maintainable Python code; develop applications for scientific and numerical computing; manage, process and analyze datasets; conduct exploratory data analysis; create meaningful data visualizations; and automate analytical processes and reporting.",
+  },
+  {
+    slug: "r-programming-scientific-data-applications",
+    number: "02",
+    title: "R Programming for Statistical Computing and Data Analysis",
+    category: "Professional Learning Path",
+    caption:
+      "Build professional R programming, statistical computing and data analysis capabilities.",
+    description:
+      "Develop professional R programming skills and apply them to numerical and statistical computing, scientific research, data management, exploratory data analysis, data visualization and automated reporting.",
+    courses: [
+      "R Programming: Writing Clean, Efficient and Maintainable Code",
+      "Array Computing and Linear Algebra with R",
+      "Data Preparation and Management with Tidyverse",
+      "Applied Statistical Analysis and Predictive Modelling",
+      "Data Visualization with R, ggplot2 and the Grammar of Graphics",
+    ],
+    outcome:
+      "Equip learners to write clean, efficient and maintainable R code; develop applications for numerical, statistical and scientific computing; manage, transform and analyze datasets; conduct exploratory data analysis; create meaningful and publication-quality data visualizations; and automate analytical workflows and reporting.",
+  },
+  {
+    slug: "business-intelligence-engineering-power-bi",
+    number: "09",
+    title:
+      "Professional Business Intelligence Engineering with Microsoft Power BI",
+    category: "Professional Learning Path",
+    caption:
+      "Develop professional business intelligence, data modelling, analytics and enterprise reporting capabilities using Microsoft Power BI.",
+    description:
+      "Develop comprehensive business intelligence engineering skills using the Microsoft data and analytics ecosystem. Learn to prepare, transform, model, analyse and visualise business data; develop interactive Power BI reports and dashboards; integrate relational databases; and deploy automated enterprise business intelligence solutions.",
+    courses: [
+      "Microsoft Excel and Spreadsheet Analytics",
+      "Data Preparation and Transformation with Power Query",
+      "Data Modelling and Analytical Modelling with Power Pivot",
+      "Power BI Development and Reporting",
+      "Data Analysis Expressions (DAX) for Data Modelling and Analytics",
+      "Advanced Reporting and Enterprise Deployment",
+      "SQL and Database Integration for Business Intelligence",
+      "Enterprise Business Intelligence Automation and Integration",
+    ],
+    capstone:
+      "Design, develop and deploy an end-to-end enterprise business intelligence solution using Microsoft Excel, Power Query, Power Pivot, Power BI, DAX and SQL. Integrate multiple data sources, develop analytical data models, build interactive dashboards, implement enterprise reporting and automate business intelligence workflows.",
+    outcome:
+      "Equip learners to develop complete business intelligence solutions; prepare and transform data using Power Query; design analytical data models using Power Pivot; develop interactive reports and dashboards using Power BI; implement advanced analytical calculations using DAX; integrate relational databases; and deploy, automate and maintain enterprise reporting solutions.",
   },
   {
     slug: "frontend-engineering",

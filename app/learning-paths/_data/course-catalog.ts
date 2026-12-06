@@ -4,12 +4,14 @@ export interface CourseDetail {
 }
 
 /**
- * Course descriptions and topic outlines shared across the eight learning paths.
+ * Course descriptions and topic outlines shared across the professional
+ * learning paths.
  * Course titles intentionally match the titles in course-paths.tsx.
  */
 export const courseCatalog: Record<string, CourseDetail> = {
   "Python Programming: Writing Clean, Efficient and Maintainable Code": {
-    description: "Build a strong foundation in professional Python programming, with an emphasis on readable code, sound program design, testing and maintainability.",
+    description:
+      "Build a strong foundation in professional Python programming, with an emphasis on readable code, sound program design, testing and maintainability.",
     topics: [
       "Python language fundamentals, syntax and execution model",
       "Variables, built-in data types and type conversions",
@@ -25,27 +27,33 @@ export const courseCatalog: Record<string, CourseDetail> = {
       "Refactoring, documentation and maintainable coding practices",
     ],
   },
-  "Numerical Computing and Scientific Computing with Python": {
-    description: "Apply Python and its scientific ecosystem to numerical problems, computational methods and reproducible scientific workflows.",
+
+  "Array Computing and Linear Algebra with NumPy": {
+    description:
+      "Develop practical skills in array-oriented numerical computation and linear algebra using NumPy, with an emphasis on efficient multidimensional data operations and mathematical computing.",
     topics: [
-      "Scientific Python ecosystem and computational workflows",
-      "NumPy arrays, dimensions, data types and memory layout",
-      "Array indexing, slicing, broadcasting and vectorization",
-      "Numerical operations and vectorized computation",
-      "Linear algebra with NumPy and SciPy",
-      "Numerical differentiation, integration and interpolation",
-      "Root-finding and numerical equation solving",
-      "Numerical solutions of ordinary differential equations",
-      "Optimization and parameter estimation",
-      "Floating-point arithmetic, precision and numerical stability",
-      "Performance profiling and efficient numerical code",
-      "Reproducible computational experiments and result validation",
+      "NumPy fundamentals and the ndarray data structure",
+      "Array creation, dimensions, shapes and data types",
+      "Array indexing, slicing and advanced selection",
+      "Reshaping, stacking, splitting and transposing arrays",
+      "Vectorized operations and broadcasting",
+      "Element-wise operations and universal functions",
+      "Array aggregation and statistical operations",
+      "Matrix operations and matrix multiplication",
+      "Linear algebra fundamentals and vector operations",
+      "Matrix decomposition, determinants and inverses",
+      "Solving systems of linear equations",
+      "Eigenvalues, eigenvectors and matrix properties",
+      "Random number generation and numerical experiments",
+      "Memory layout, performance and efficient array computation",
     ],
   },
-  "Data Management and Exploratory Data Analysis with Python and Pandas": {
-    description: "Develop practical skills for importing, cleaning, transforming, exploring and validating structured datasets with Python and Pandas.",
+
+  "Data Management and Preparation with Pandas": {
+    description:
+      "Develop practical skills for importing, organizing, cleaning, transforming, managing and validating structured datasets using Pandas.",
     topics: [
-      "Data analysis workflow and dataset fundamentals",
+      "Data management workflows and dataset fundamentals",
       "Importing data from CSV, Excel, JSON and databases",
       "Pandas Series, DataFrames and index operations",
       "Data inspection, profiling and quality assessment",
@@ -55,12 +63,37 @@ export const courseCatalog: Record<string, CourseDetail> = {
       "Feature creation and data transformation",
       "Grouping, aggregation and summary statistics",
       "Combining datasets with merge, join and concatenation",
-      "Exploratory analysis and identifying patterns or anomalies",
-      "Exporting datasets and reproducible analysis workflows",
+      "Reshaping datasets and working with hierarchical indexes",
+      "Working with dates, strings and categorical variables",
+      "Data validation and consistency checks",
+      "Exporting datasets and developing reproducible data workflows",
     ],
   },
+
+  "Applied Statistical Analysis and Predictive Modelling": {
+    description:
+      "Develop the ability to explore datasets, apply statistical methods, interpret analytical results and build predictive models to support evidence-based decision-making.",
+    topics: [
+      "Statistical analysis workflows and analytical problem formulation",
+      "Exploratory data analysis and descriptive statistics",
+      "Data distributions, measures of location and variability",
+      "Probability concepts and probability distributions",
+      "Sampling methods and sampling distributions",
+      "Statistical estimation and confidence intervals",
+      "Hypothesis testing and statistical significance",
+      "Correlation analysis and association measures",
+      "Regression analysis and model interpretation",
+      "Analysis of variance and group comparisons",
+      "Predictive modelling and supervised learning fundamentals",
+      "Model training, validation and performance evaluation",
+      "Model assumptions, diagnostics and limitations",
+      "Communicating statistical findings and analytical insights",
+    ],
+  },
+
   "Data Visualization with Python, Matplotlib and Seaborn": {
-    description: "Learn to communicate analytical findings through clear, accurate and publication-quality visualizations using Python's core visualization libraries.",
+    description:
+      "Learn to communicate analytical findings through clear, accurate and publication-quality visualizations using Python's core visualization libraries.",
     topics: [
       "Principles of effective data visualization",
       "Matplotlib figures, axes and plotting workflow",
@@ -76,8 +109,185 @@ export const courseCatalog: Record<string, CourseDetail> = {
       "Building reusable visualization functions and reports",
     ],
   },
+
+  "R Programming: Writing Clean, Efficient and Maintainable Code": {
+    description:
+      "Build a strong foundation in professional R programming, emphasizing readable code, effective program design, reusable functions, data structures, testing and maintainability.",
+    topics: [
+      "R language fundamentals, syntax and execution environment",
+      "Variables, data types, objects and type coercion",
+      "Vectors, matrices, arrays, lists and data frames",
+      "Control flow, conditional statements and iteration",
+      "Functions, arguments, scope and functional programming",
+      "Working with strings, factors and date-time objects",
+      "Indexing, subsetting and data manipulation",
+      "File handling, serialization and data import and export",
+      "Environments, namespaces and modular code organization",
+      "Object-oriented programming with S3 and S4 fundamentals",
+      "Debugging, error handling and defensive programming",
+      "Code documentation, testing, refactoring and maintainable R projects",
+    ],
+  },
+
+  "Array Computing and Linear Algebra with R": {
+    description:
+      "Develop practical skills in numerical array operations and linear algebra using R's built-in matrix capabilities and relevant computational packages.",
+    topics: [
+      "R vectors, matrices and multidimensional arrays",
+      "Array creation, dimensions and data structures",
+      "Indexing, slicing and subsetting arrays",
+      "Reshaping, combining and transposing matrices",
+      "Vectorized operations and element-wise computation",
+      "Matrix arithmetic and matrix multiplication",
+      "Linear algebra fundamentals and vector operations",
+      "Matrix determinants, inverses and rank",
+      "Solving systems of linear equations",
+      "Eigenvalues and eigenvectors",
+      "Matrix decomposition and factorization",
+      "Numerical operations with the Matrix package",
+      "Random number generation and numerical experiments",
+      "Efficient matrix computation and performance considerations",
+    ],
+  },
+
+  "Data Management and Preparation with Tidyverse": {
+    description:
+      "Develop practical skills for importing, organizing, cleaning, transforming, managing and exploring structured datasets using R and the Tidyverse.",
+    topics: [
+      "Data management workflows and dataset fundamentals",
+      "Importing data from CSV, Excel, JSON, databases and statistical formats",
+      "Working with data frames and tibbles",
+      "Data inspection, profiling and quality assessment",
+      "Data cleaning and handling missing observations",
+      "Data type conversion, factors and standardization",
+      "Selecting, filtering and arranging observations with dplyr",
+      "Creating variables and transforming data with mutate",
+      "Grouping, aggregation and summary statistics",
+      "Combining datasets using joins and binding operations",
+      "Reshaping datasets with tidyr: pivoting and data organization",
+      "Working with dates, strings and categorical variables",
+      "Data validation and consistency checks",
+      "Exporting datasets and developing reproducible data workflows",
+    ],
+  },
+
+  "Data Visualization with R, ggplot2 and the Grammar of Graphics": {
+    description:
+      "Learn to communicate analytical findings through clear, accurate and publication-quality visualizations using R, ggplot2 and the Grammar of Graphics.",
+    topics: [
+      "Principles of effective data visualization and statistical communication",
+      "R graphics systems and visualization workflows",
+      "Grammar of Graphics concepts and ggplot2 architecture",
+      "Aesthetic mappings, geometric objects and statistical transformations",
+      "Scatter plots, line charts and relationship visualization",
+      "Bar charts, histograms and frequency distributions",
+      "Box plots, violin plots and distribution comparisons",
+      "Faceting and multivariate data visualization",
+      "Color scales, coordinate systems and graphical transformations",
+      "Labels, annotations, legends and visual hierarchy",
+      "Themes, custom styling and publication-quality graphics",
+      "Visualizing statistical summaries, uncertainty and model results",
+      "Interactive visualization fundamentals and integration with Plotly",
+      "Exporting high-resolution graphics and building reproducible visualization reports",
+    ],
+  },
+
+  "Professional Business Intelligence Engineering with Microsoft Power BI": {
+    description:
+      "Develop professional business intelligence engineering skills using the Microsoft data and analytics ecosystem. Learn to prepare, transform, model, analyse and visualise business data, build interactive Power BI solutions, integrate relational databases, and deploy automated enterprise reporting systems.",
+    topics: [
+      // 1. Microsoft Excel and Spreadsheet Analytics
+      "Microsoft Excel interface, workbooks, worksheets and data management",
+      "Spreadsheet formulas, functions and logical operations",
+      "Data cleaning, formatting, validation and structured tables",
+      "PivotTables, PivotCharts and interactive spreadsheet reporting",
+      "Excel Data Model and integration with Power Query and Power Pivot",
+
+      // 2. Data Preparation and Transformation with Power Query
+      "Power Query architecture, data sources and connection management",
+      "Importing and connecting to Excel, CSV, text and database sources",
+      "Power Query Editor interface and transformation workflow",
+      "Data cleaning, profiling, filtering and handling missing values",
+      "Data types, columns, rows and table transformations",
+      "Merging, appending and combining multiple datasets",
+      "Grouping, pivoting, unpivoting and reshaping data",
+      "Power Query M language and custom transformation logic",
+      "Reusable queries, parameters and query dependencies",
+      "Data refresh, query optimization and transformation best practices",
+
+      // 3. Data Modelling and Analytical Modelling with Power Pivot
+      "Power Pivot architecture and Excel Data Model fundamentals",
+      "Importing and managing tables in the data model",
+      "Relational modelling, primary keys and foreign keys",
+      "Table relationships, cardinality and filter direction",
+      "Star schema, fact tables and dimension tables",
+      "Date tables, role-playing dimensions and analytical hierarchies",
+      "Calculated columns, measures and model calculations",
+      "Model optimization, data types and relationship management",
+
+      // 4. Power BI Development and Reporting
+      "Power BI architecture, ecosystem and development workflow",
+      "Power BI Desktop interface, projects and report development",
+      "Connecting to files, databases, cloud services and online sources",
+      "Building and managing Power BI semantic models",
+      "Creating interactive reports, dashboards and visualizations",
+      "Visual selection, formatting, filtering and drill-down analysis",
+      "Slicers, bookmarks, tooltips and interactive report navigation",
+      "Report layouts, themes, accessibility and visual design",
+      "Publishing reports and managing content in Power BI Service",
+      "Workspaces, apps, sharing and collaboration",
+
+      // 5. Data Analysis Expressions (DAX)
+      "DAX fundamentals, syntax, expressions and evaluation concepts",
+      "Calculated columns, measures and calculated tables",
+      "DAX data types, operators and common functions",
+      "Aggregation, counting, logical and conditional functions",
+      "Filter context, row context and context transition",
+      "CALCULATE, FILTER and advanced filter manipulation",
+      "Time intelligence and date-based analytical calculations",
+      "Variables, iterator functions and table expressions",
+      "Ranking, percentages, running totals and comparative analysis",
+      "Advanced measures, DAX debugging and performance optimization",
+
+      // 6. Advanced Reporting and Enterprise Deployment
+      "Advanced report interactions, drill-through and report navigation",
+      "Row-level security (RLS) and object-level security (OLS)",
+      "Power BI Service administration and workspace governance",
+      "Semantic model refresh, scheduled refresh and gateway configuration",
+      "Power BI Report Builder and paginated reporting",
+      "Power BI Report Server and on-premises deployment",
+      "Power BI deployment pipelines and application lifecycle management",
+      "Performance Analyzer, model optimization and report performance",
+      "Enterprise access management, sharing and deployment practices",
+
+      // 7. SQL and Database Integration for Business Intelligence
+      "Relational database concepts and SQL fundamentals",
+      "SQL querying, filtering, joins and data aggregation",
+      "Microsoft SQL Server and SQL Server Management Studio",
+      "PostgreSQL database connectivity and integration",
+      "Connecting Power BI to relational databases",
+      "Import mode, DirectQuery and live connection architectures",
+      "Database views, stored procedures and analytical data sources",
+      "Query folding, database-side transformations and optimization",
+      "Data warehouse concepts and analytical database integration",
+
+      // 8. Enterprise Business Intelligence Automation and Integration
+      "Microsoft Fabric, OneLake and enterprise analytics architecture",
+      "Power BI Dataflows and Dataflows Gen2",
+      "Microsoft Power Automate for reporting workflow automation",
+      "Power Apps integration with Power BI solutions",
+      "SharePoint and Microsoft Teams integration",
+      "Power BI REST API and programmatic report management",
+      "Power BI PowerShell modules and administrative automation",
+      "Automated data refresh, notifications and report distribution",
+      "Enterprise monitoring, governance and access management",
+      "Building and deploying integrated enterprise BI solutions",
+    ],
+  },
+
   "Git and GitHub for Professional Software Development": {
-    description: "Use Git and GitHub to manage source code, collaborate effectively, review changes and maintain reliable software development workflows.",
+    description:
+      "Use Git and GitHub to manage source code, collaborate effectively, review changes and maintain reliable software development workflows.",
     topics: [
       "Version control concepts and Git architecture",
       "Installing Git and configuring a professional workspace",
@@ -94,7 +304,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Engineering Reproducible Development Environments": {
-    description: "Create consistent, isolated and reproducible development environments that reduce setup friction and improve collaboration across machines and teams.",
+    description:
+      "Create consistent, isolated and reproducible development environments that reduce setup friction and improve collaboration across machines and teams.",
     topics: [
       "Development environment architecture and reproducibility",
       "Operating system, shell and toolchain configuration",
@@ -111,7 +322,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "HTML5 and CSS3 for Modern Web Development": {
-    description: "Build accessible, standards-based web interfaces using semantic HTML and modern CSS layout, styling and responsive design techniques.",
+    description:
+      "Build accessible, standards-based web interfaces using semantic HTML and modern CSS layout, styling and responsive design techniques.",
     topics: [
       "Web platform fundamentals and document structure",
       "Semantic HTML5 elements and page landmarks",
@@ -128,7 +340,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Tailwind CSS for Modern Web Development": {
-    description: "Engineer consistent and responsive interfaces efficiently using Tailwind CSS utility classes, design tokens and reusable component patterns.",
+    description:
+      "Engineer consistent and responsive interfaces efficiently using Tailwind CSS utility classes, design tokens and reusable component patterns.",
     topics: [
       "Utility-first CSS principles and Tailwind workflow",
       "Project setup and configuration",
@@ -145,7 +358,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "JavaScript Programming for Modern Web Development": {
-    description: "Develop modern JavaScript skills for building interactive browser applications and understanding the language features used throughout the web ecosystem.",
+    description:
+      "Develop modern JavaScript skills for building interactive browser applications and understanding the language features used throughout the web ecosystem.",
     topics: [
       "JavaScript syntax, values, variables and operators",
       "Control flow, loops and iteration patterns",
@@ -162,7 +376,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Building Type-Safe Applications with TypeScript": {
-    description: "Use TypeScript's type system to build safer, clearer and more maintainable JavaScript applications, from domain models to application interfaces.",
+    description:
+      "Use TypeScript's type system to build safer, clearer and more maintainable JavaScript applications, from domain models to application interfaces.",
     topics: [
       "TypeScript setup, compiler and project configuration",
       "Primitive types, arrays, tuples and object types",
@@ -179,7 +394,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "UI/UX Design and Prototyping with Figma": {
-    description: "Translate product requirements into user-centred interface designs, interactive prototypes and practical design specifications for engineering teams.",
+    description:
+      "Translate product requirements into user-centred interface designs, interactive prototypes and practical design specifications for engineering teams.",
     topics: [
       "User-centred design principles and design process",
       "User research, personas and problem framing",
@@ -196,7 +412,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Engineering Frontend Applications with React": {
-    description: "Build component-driven frontend applications with React, focusing on composition, state, data flow, reusable UI and robust application behaviour.",
+    description:
+      "Build component-driven frontend applications with React, focusing on composition, state, data flow, reusable UI and robust application behaviour.",
     topics: [
       "React architecture and component-based development",
       "JSX, components, props and composition",
@@ -213,7 +430,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Frontend Application Engineering with Next.js": {
-    description: "Engineer production-ready web applications with Next.js, combining React with routing, rendering strategies, data access and deployment practices.",
+    description:
+      "Engineer production-ready web applications with Next.js, combining React with routing, rendering strategies, data access and deployment practices.",
     topics: [
       "Next.js architecture and App Router fundamentals",
       "Project structure, layouts, pages and nested routes",
@@ -230,7 +448,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Linux System Administration for Production Engineering": {
-    description: "Administer Linux systems confidently, covering users, filesystems, processes, networking, services, security and operational troubleshooting.",
+    description:
+      "Administer Linux systems confidently, covering users, filesystems, processes, networking, services, security and operational troubleshooting.",
     topics: [
       "Linux architecture, distributions and system installation",
       "Filesystem hierarchy and file permissions",
@@ -247,7 +466,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Command-Line Engineering for Professional Software Development": {
-    description: "Use the command line as a professional engineering environment for navigating systems, manipulating files, managing processes and automating workflows.",
+    description:
+      "Use the command line as a professional engineering environment for navigating systems, manipulating files, managing processes and automating workflows.",
     topics: [
       "Shell environments, terminals and command execution",
       "Filesystem navigation and path handling",
@@ -264,7 +484,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Shell Scripting and Automation with Bash": {
-    description: "Automate routine engineering and system administration tasks by writing robust Bash scripts with clear control flow, reusable functions and safe execution practices.",
+    description:
+      "Automate routine engineering and system administration tasks by writing robust Bash scripts with clear control flow, reusable functions and safe execution practices.",
     topics: [
       "Bash execution model, shebangs and script structure",
       "Variables, quoting, expansion and environment variables",
@@ -281,7 +502,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Python Programming for Software Engineering": {
-    description: "Develop the Python skills required to build production-oriented software, including modular design, object-oriented programming, testing, typing and maintainable project architecture.",
+    description:
+      "Develop the Python skills required to build production-oriented software, including modular design, object-oriented programming, testing, typing and maintainable project architecture.",
     topics: [
       "Python syntax, data types and control structures",
       "Functions, scope and reusable program design",
@@ -298,7 +520,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Professional SQL Programming with PostgreSQL": {
-    description: "Write effective SQL and design relational data structures with PostgreSQL, from querying and transactions to indexing, performance and database operations.",
+    description:
+      "Write effective SQL and design relational data structures with PostgreSQL, from querying and transactions to indexing, performance and database operations.",
     topics: [
       "Relational database concepts and PostgreSQL architecture",
       "Database, schema, table and data type design",
@@ -315,7 +538,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "High-Performance API Engineering with Python and FastAPI": {
-    description: "Design and implement secure, well-structured and performant APIs with FastAPI, integrating validation, persistence, authentication, testing and production operations.",
+    description:
+      "Design and implement secure, well-structured and performant APIs with FastAPI, integrating validation, persistence, authentication, testing and production operations.",
     topics: [
       "HTTP, REST principles and API design fundamentals",
       "FastAPI application structure and routing",
@@ -332,7 +556,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Docker and Containerization Engineering": {
-    description: "Package applications and their dependencies into portable containers, and operate containerized workloads using reliable image, network, storage and security practices.",
+    description:
+      "Package applications and their dependencies into portable containers, and operate containerized workloads using reliable image, network, storage and security practices.",
     topics: [
       "Containerization concepts and Docker architecture",
       "Images, layers, registries and image lifecycle",
@@ -349,7 +574,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "CI/CD Engineering with GitHub Actions": {
-    description: "Build automated software delivery pipelines with GitHub Actions to validate code, run tests, build artifacts and deploy applications consistently.",
+    description:
+      "Build automated software delivery pipelines with GitHub Actions to validate code, run tests, build artifacts and deploy applications consistently.",
     topics: [
       "CI/CD principles and delivery pipeline design",
       "GitHub Actions workflow syntax and triggers",
@@ -366,7 +592,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Cloud Infrastructure Engineering with AWS": {
-    description: "Design and operate cloud infrastructure on AWS, using core compute, networking, identity, storage and managed services to support production applications.",
+    description:
+      "Design and operate cloud infrastructure on AWS, using core compute, networking, identity, storage and managed services to support production applications.",
     topics: [
       "Cloud computing models and AWS global infrastructure",
       "AWS accounts, regions, availability zones and governance",
@@ -383,7 +610,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Infrastructure as Code with Terraform": {
-    description: "Provision and manage repeatable infrastructure using Terraform, applying declarative configuration, reusable modules, state management and collaborative workflows.",
+    description:
+      "Provision and manage repeatable infrastructure using Terraform, applying declarative configuration, reusable modules, state management and collaborative workflows.",
     topics: [
       "Infrastructure as Code principles and Terraform workflow",
       "Providers, resources and data sources",
@@ -400,7 +628,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Kubernetes and Container Orchestration Engineering": {
-    description: "Deploy and operate containerized applications on Kubernetes, understanding cluster architecture, workloads, networking, configuration, scaling and reliability.",
+    description:
+      "Deploy and operate containerized applications on Kubernetes, understanding cluster architecture, workloads, networking, configuration, scaling and reliability.",
     topics: [
       "Kubernetes architecture, clusters and control plane",
       "Nodes, Pods and workload scheduling",
@@ -417,7 +646,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "DevSecOps and Software Delivery Security": {
-    description: "Integrate security into software delivery workflows by applying secure development practices, automated checks, dependency controls and infrastructure protections.",
+    description:
+      "Integrate security into software delivery workflows by applying secure development practices, automated checks, dependency controls and infrastructure protections.",
     topics: [
       "DevSecOps principles and security ownership",
       "Secure software development lifecycle",
@@ -434,7 +664,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Cloud Monitoring and Observability Engineering": {
-    description: "Design observability for cloud-native systems by collecting and interpreting metrics, logs and traces to understand system health and diagnose production issues.",
+    description:
+      "Design observability for cloud-native systems by collecting and interpreting metrics, logs and traces to understand system health and diagnose production issues.",
     topics: [
       "Monitoring, observability and telemetry fundamentals",
       "Metrics, logs and distributed traces",
@@ -451,7 +682,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Site Reliability Engineering and Production Operations": {
-    description: "Apply SRE principles to operate dependable production services through service objectives, incident response, automation, capacity planning and continuous reliability improvement.",
+    description:
+      "Apply SRE principles to operate dependable production services through service objectives, incident response, automation, capacity planning and continuous reliability improvement.",
     topics: [
       "SRE principles and reliability engineering mindset",
       "Service-level indicators, objectives and agreements",
@@ -468,7 +700,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Product Discovery and Technical Decision-Making for Engineers": {
-    description: "Connect product needs with engineering decisions by learning to clarify problems, evaluate trade-offs, shape technical solutions and communicate architecture choices.",
+    description:
+      "Connect product needs with engineering decisions by learning to clarify problems, evaluate trade-offs, shape technical solutions and communicate architecture choices.",
     topics: [
       "Product thinking and problem discovery",
       "Stakeholder interviews and requirements elicitation",
@@ -485,7 +718,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Full-Stack Product Engineering with Python, FastAPI and Next.js": {
-    description: "Integrate frontend, backend and data layers to deliver complete software products, from product structure and API contracts through deployment and operational readiness.",
+    description:
+      "Integrate frontend, backend and data layers to deliver complete software products, from product structure and API contracts through deployment and operational readiness.",
     topics: [
       "Full-stack architecture and application boundaries",
       "Project setup and monorepo or multi-repository organization",
@@ -502,7 +736,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Enterprise SaaS Architecture and Scalability with Python and AWS": {
-    description: "Design scalable enterprise SaaS systems by combining sound application architecture, cloud-native infrastructure, data strategy, security and operational controls.",
+    description:
+      "Design scalable enterprise SaaS systems by combining sound application architecture, cloud-native infrastructure, data strategy, security and operational controls.",
     topics: [
       "Enterprise SaaS concepts and architectural foundations",
       "Requirements, quality attributes and system constraints",
@@ -519,7 +754,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Multi-Tenant SaaS Architecture and Tenant Isolation Engineering": {
-    description: "Engineer secure multi-tenant SaaS platforms with clear tenant boundaries, tenant-aware data access, isolation strategies and operational controls.",
+    description:
+      "Engineer secure multi-tenant SaaS platforms with clear tenant boundaries, tenant-aware data access, isolation strategies and operational controls.",
     topics: [
       "Multi-tenancy models and SaaS tenancy fundamentals",
       "Tenant lifecycle, provisioning and deprovisioning",
@@ -536,7 +772,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Dart Programming Fundamentals": {
-    description: "Learn the Dart language fundamentals needed to write clear, type-safe and maintainable code for modern cross-platform application development.",
+    description:
+      "Learn the Dart language fundamentals needed to write clear, type-safe and maintainable code for modern cross-platform application development.",
     topics: [
       "Dart SDK, tooling and program structure",
       "Variables, built-in types and type inference",
@@ -553,7 +790,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Cross-Platform Mobile Engineering with Flutter and Dart": {
-    description: "Build cross-platform mobile applications with Flutter, covering interface composition, state, navigation, data integration, testing and release preparation.",
+    description:
+      "Build cross-platform mobile applications with Flutter, covering interface composition, state, navigation, data integration, testing and release preparation.",
     topics: [
       "Flutter architecture, SDK and project structure",
       "Widgets, widget tree and declarative UI development",
@@ -570,7 +808,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Python Package Engineering: Build, Publish and Maintain Libraries": {
-    description: "Engineer professional Python packages with clear APIs, modular architecture, automated quality checks, reliable distribution and sustainable maintenance practices.",
+    description:
+      "Engineer professional Python packages with clear APIs, modular architecture, automated quality checks, reliable distribution and sustainable maintenance practices.",
     topics: [
       "Python package ecosystem and distribution formats",
       "Package architecture, module boundaries and public interfaces",
@@ -587,7 +826,8 @@ export const courseCatalog: Record<string, CourseDetail> = {
     ],
   },
   "Python SDK Engineering: Designing Developer-Facing APIs": {
-    description: "Design developer-friendly Python SDKs that provide consistent abstractions over services and APIs, with robust configuration, error handling, typing and documentation.",
+    description:
+      "Design developer-friendly Python SDKs that provide consistent abstractions over services and APIs, with robust configuration, error handling, typing and documentation.",
     topics: [
       "SDK architecture and developer experience principles",
       "API contract analysis and resource modeling",
@@ -606,19 +846,21 @@ export const courseCatalog: Record<string, CourseDetail> = {
 };
 
 export function getCourseDetail(title: string): CourseDetail {
-  return courseCatalog[title] ?? {
-    description: `Develop practical professional competencies in ${title.toLowerCase()}, with an emphasis on sound engineering methods and applied work.`,
-    topics: [
-      "Core concepts, terminology and engineering context",
-      "Tools, technologies and development environment",
-      "Fundamental workflows and implementation patterns",
-      "Working with data, components or system resources",
-      "Configuration, integration and practical usage",
-      "Quality, testing and validation techniques",
-      "Debugging, troubleshooting and performance considerations",
-      "Security, maintainability and professional practices",
-      "Applied exercises and realistic engineering scenarios",
-      "Documentation and delivery of a practical outcome",
-    ],
-  };
+  return (
+    courseCatalog[title] ?? {
+      description: `Develop practical professional competencies in ${title.toLowerCase()}, with an emphasis on sound engineering methods and applied work.`,
+      topics: [
+        "Core concepts, terminology and engineering context",
+        "Tools, technologies and development environment",
+        "Fundamental workflows and implementation patterns",
+        "Working with data, components or system resources",
+        "Configuration, integration and practical usage",
+        "Quality, testing and validation techniques",
+        "Debugging, troubleshooting and performance considerations",
+        "Security, maintainability and professional practices",
+        "Applied exercises and realistic engineering scenarios",
+        "Documentation and delivery of a practical outcome",
+      ],
+    }
+  );
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
   ChevronDown,
   ChevronUp,
   GraduationCap,
@@ -89,12 +90,15 @@ export default function CoursesPage() {
         </div>
 
         <div className="space-y-4">
-          {learningPaths.map((path) => {
+          {learningPaths.map((path, idx) => {
             const isExpanded = expanded.includes(path.slug);
             const panelId = `path-panel-${path.slug}`;
 
             return (
-              <article key={path.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-slate-300">
+              <article
+                key={path.slug}
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-slate-300"
+              >
                 <button
                   type="button"
                   onClick={() => togglePath(path.slug)}
@@ -103,54 +107,134 @@ export default function CoursesPage() {
                   className="flex w-full items-start gap-5 p-5 text-left sm:p-7"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-700">
-                    {path.number}
+                    {idx + 1}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xl font-bold tracking-tight text-slate-950">{path.title}</span>
-                    <span className="mt-2 block max-w-3xl text-sm leading-6 text-slate-600">{path.description}</span>
-                    <span className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500">
-                      <span className="inline-flex items-center gap-1.5"><GraduationCap className="h-4 w-4" />Professional Learning Path</span>
-                      <span className="inline-flex items-center gap-1.5"><Layers3 className="h-4 w-4" />{path.courses.length} Courses</span>
+                    <span className="block text-xl font-bold tracking-tight text-slate-950">
+                      {path.title}
                     </span>
+                    <span className="mt-2 block max-w-3xl text-sm leading-6 text-slate-600">
+                      {path.description}
+                    </span>
+                    <div className="mt-5 flex flex-col gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-end sm:justify-between">
+                      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <div className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-4">
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                              Courses
+                            </p>
+                            <p className="mt-0.5 text-sm font-medium text-slate-700">
+                              {path.courses.length}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                              Next Start
+                            </p>
+                            <p className="mt-0.5 text-sm font-medium text-slate-700">
+                              {path.details.start}
+                            </p>
+                          </div>
+
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                              Duration
+                            </p>
+                            <p className="mt-0.5 text-sm font-medium text-slate-700">
+                              {path.details.duration}
+                            </p>
+                          </div>
+
+                          <div>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                              Fees
+                            </p>
+                            <p className="mt-0.5 text-sm font-semibold text-slate-900">
+                              {path.details.fee}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <Link
+                        href={`/learning-paths/${path.slug}`}
+                        className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-sky-600 transition-colors hover:text-sky-700"
+                      >
+                        Explore Learning Path
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </Link>
+                    </div>
                   </span>
                   <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-600">
-                    {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    {isExpanded ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" />
+                    )}
                   </span>
                 </button>
 
                 {isExpanded && (
-                  <div id={panelId} className="border-t border-slate-200 bg-slate-50/70 px-5 py-7 sm:px-7">
+                  <div
+                    id={panelId}
+                    className="border-t border-slate-200 bg-slate-50/70 px-5 py-7 sm:px-7"
+                  >
                     {path.caption && (
                       <div className="mb-6">
-                        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">Caption</p>
-                        <p className="mt-2 text-base font-medium leading-7 text-slate-800">{path.caption}</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+                          Caption
+                        </p>
+                        <p className="mt-2 text-base font-medium leading-7 text-slate-800">
+                          {path.caption}
+                        </p>
                       </div>
                     )}
-                    <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
+                    <div className="grid gap-8 lg:grid-cols-[1fr_400px]">
                       <div>
-                        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-slate-700">Course sequence</h3>
+                        <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-slate-700">
+                          Course sequence
+                        </h3>
                         <ol className="mt-4 space-y-3">
                           {path.courses.map((course, index) => (
-                            <li key={`${path.slug}-${index}`} className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-3.5">
-                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-xs font-semibold text-slate-600">{String(index + 1).padStart(2, "0")}</span>
-                              <span className="text-sm font-medium leading-6 text-slate-800">{course}</span>
+                            <li
+                              key={`${path.slug}-${index}`}
+                              className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5"
+                            >
+                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 text-xs font-semibold text-slate-600">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <span className="text-sm font-medium leading-6 text-slate-800">
+                                {course}
+                              </span>
                             </li>
                           ))}
                         </ol>
                       </div>
                       <aside className="space-y-6">
                         <div>
-                          <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-slate-700">Professional outcome</h3>
-                          <p className="mt-3 text-sm leading-7 text-slate-600">{path.outcome}</p>
+                          <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-slate-700">
+                            Professional outcome
+                          </h3>
+                          <p className="mt-3 text-sm leading-7 text-slate-600">
+                            {path.outcome}
+                          </p>
                         </div>
                         {path.capstone && (
                           <div>
-                            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-slate-700">Capstone</h3>
-                            <p className="mt-3 text-sm leading-7 text-slate-600">{path.capstone}</p>
+                            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-slate-700">
+                              Capstone
+                            </h3>
+                            <p className="mt-3 text-sm leading-7 text-slate-600">
+                              {path.capstone}
+                            </p>
                           </div>
                         )}
-                        <Link href={`/learning-path/${path.slug}`} className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">
-                          Explore Learning Path <ArrowRight className="h-4 w-4" />
+                        <Link
+                          href={`/learning-paths/${path.slug}`}
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                        >
+                          Explore Learning Path{" "}
+                          <ArrowRight className="h-4 w-4" />
                         </Link>
                       </aside>
                     </div>
