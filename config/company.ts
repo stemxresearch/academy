@@ -1,24 +1,22 @@
+
 const philosophy: string = `
-  We believe technology and scientific thinking create lasting value
-  when translated into practical solutions. Through sound engineering,
-  continuous learning, and responsible innovation, we build reliable,
-  scalable technology that makes a meaningful impact.
+  We believe quality engineering education combines strong
+  foundations, practical experience, and continuous learning
+  to develop capable professionals who create meaningful
+  impact through technology.
 `;
 
 const vision: string = `
-  To become a globally trusted software engineering company,
-  recognized for building reliable, scalable, and intelligent
-  software solutions that solve meaningful problems and advance
-  organizations through technology.
+  To become a globally recognized centre of excellence in
+  professional engineering education, developing highly
+  competent professionals who shape the future of technology.
 `;
 
 const mission: string = `
-  To deliver rigorous, practical, and industry-aligned software
-  engineering education through expert instruction, structured
-  curricula, and real-world projects that equip learners with
-  the technical knowledge, engineering discipline, and practical
-  experience required to build and deliver production-ready
-  software applications.
+  To deliver practical, industry-aligned education in software
+  engineering, AI engineering, data engineering and analytics,
+  and cloud engineering, developing competent professionals
+  equipped to build real-world technology solutions.
 `;
 
 const LEGAL_NAME = "STACKGINEER LTD";
@@ -31,7 +29,7 @@ const isSTEMFARDFrontier = false;
 
 const TOPRIGHT_CTA_URL = isSTEMFARDFrontier
   ? `https://frontier.${DOMAIN_NAME}`
-  : "/referral";
+  : `${DOMAIN_NAME_HTTPS}/referral`;
 
 const TOPRIGHT_CTA_LABEL = isSTEMFARDFrontier
   ? `${BRAND_NAME} Media`
@@ -50,7 +48,7 @@ and high-performance software solutions, integrating cloud technologies
 and artificial intelligence while advancing professional software
 engineering education.`;
 
-const DESCRIPTION_FOOTER = `Professional software engineering education that 
+const DESCRIPTION_FOOTER = `Professional engineering education that 
 develops the technical knowledge, practical skills, and engineering 
 capabilities required to design, build, and deploy modern software solutions.`;
 
@@ -102,7 +100,7 @@ export const CONST_COMPANY = {
 
   // Branding
   branding: {
-    tagline: `A Professional software engineering education initiative of ${BRAND_NAME}`,
+    tagline: `A Professional Engineering Education Initiative of ${LEGAL_NAME}`,
     brands: ["Frontend", "Backend", "Full-Stack"],
     taglineAction: ["Design", "Engineer", "Deploy", "Scale"],
     metadataImage: `/images/general/metadata/${BRAND_NAME}.png`,

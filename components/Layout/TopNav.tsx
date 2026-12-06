@@ -55,7 +55,7 @@ export default function TopNav() {
           {/* Desktop Actions */}
           <div className="hidden items-center gap-5 md:flex mt-0.5">
             <Link
-              href="/referral"
+              href={`${CONST_COMPANY.website.domainHTTPS}/referral`}
               className="inline-flex items-center gap-2 rounded-full whitespace-nowrap bg-blue-700 px-5 py-2.25 text-sm font-semibold text-white transition hover:bg-blue-800"
             >
               Referral Partners

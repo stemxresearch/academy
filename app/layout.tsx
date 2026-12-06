@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <TopNav />
-        <div className="min-h-64">
+        <div className="min-h-60">
           {children}
         </div>
         <Footer />

@@ -37,9 +37,9 @@ export default function HeroSection() {
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:py-16">
         <div>
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-4 py-2 text-xs font-semibold tracking-wide text-blue-700 shadow-sm backdrop-blur-md dark:border-blue-400/20 dark:bg-slate-900/70 dark:text-blue-300">
+          <div className="mb-8 inline-flex items-center gap-2 uppercase rounded-full border border-blue-200 bg-blue-50/90 px-4 py-2 text-xs font-semibold tracking-wide text-blue-700 shadow-sm backdrop-blur-md dark:border-blue-400/20 dark:bg-slate-900/70 dark:text-blue-300">
             <span className="h-2 w-2 rounded-full bg-blue-500" />
-            PROFESSIONAL ENGINEERING EDUCATION
+            Professional Engineering Education
           </div>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-[1.12] tracking-tight text-slate-950 sm:text-5xl lg:text-[62px] dark:text-white">

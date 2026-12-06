@@ -1,7 +1,610 @@
-const Page = () => {
-  return (
-    <div>Corporate</div>
-  )
-}
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  GraduationCap,
+  Landmark,
+  HeartHandshake,
+  Users,
+  Code2,
+  Cloud,
+  Database,
+  BrainCircuit,
+  CheckCircle2,
+  Presentation,
+  Laptop,
+  Network,
+  BookOpen,
+  Target,
+  ClipboardCheck,
+  BriefcaseBusiness,
+  CalendarDays,
+  BadgeCheck,
+  Lightbulb,
+  Handshake,
+  Layers3,
+} from "lucide-react";
 
-export default Page
+const audiences = [
+  {
+    number: "01",
+    icon: Building2,
+    title: "Corporates & Enterprises",
+    description:
+      "Strengthen your organisation's technical capabilities through structured professional development programmes for employees, software development teams and technical departments.",
+    services: [
+      "Employee technical upskilling",
+      "Software engineering team development",
+      "Cloud and infrastructure training",
+      "Data and AI skills development",
+      "Customised corporate workshops",
+    ],
+  },
+  {
+    number: "02",
+    icon: GraduationCap,
+    title: "Universities & TVETs",
+    description:
+      "Bridge the gap between academic learning and professional engineering practice through practical, industry-oriented training for students, graduates, lecturers and technical staff.",
+    services: [
+      "Student professional development",
+      "Industry-oriented technical workshops",
+      "Practical software engineering programmes",
+      "Graduate employability training",
+      "Faculty and technical staff development",
+    ],
+  },
+  {
+    number: "03",
+    icon: Landmark,
+    title: "Government & Public Institutions",
+    description:
+      "Develop institutional technical capacity through professional training in software development, digital technologies, data management and modern infrastructure.",
+    services: [
+      "Technical workforce development",
+      "Digital transformation skills",
+      "Data management and analytics",
+      "Software and systems development",
+      "ICT professional development",
+    ],
+  },
+  {
+    number: "04",
+    icon: HeartHandshake,
+    title: "NGOs & Development Organisations",
+    description:
+      "Support the technical development of programme teams, researchers, analysts and technology professionals through practical and relevant training.",
+    services: [
+      "Data analysis and visualisation",
+      "Research and statistical computing",
+      "Software and application development",
+      "Data management and reporting",
+      "Technical capacity development",
+    ],
+  },
+];
+
+const disciplines = [
+  {
+    icon: Code2,
+    title: "Software Engineering",
+    description:
+      "Programming, frontend and backend development, full-stack engineering, software architecture, testing and application development.",
+  },
+  {
+    icon: Cloud,
+    title: "Cloud Engineering",
+    description:
+      "Cloud platforms, Linux administration, DevOps, containerisation, infrastructure automation and deployment.",
+  },
+  {
+    icon: Database,
+    title: "Data Engineering & Analytics",
+    description:
+      "Database engineering, data processing, data analysis, statistical computing, visualisation and business intelligence.",
+  },
+  {
+    icon: BrainCircuit,
+    title: "AI Engineering",
+    description:
+      "Artificial intelligence foundations, machine learning, generative AI, intelligent applications and AI integration.",
+  },
+];
+
+const engagementTypes = [
+  {
+    icon: Presentation,
+    title: "Institutional Workshops",
+    description:
+      "Focused, instructor-led workshops designed to address specific technical skills, tools or organisational learning requirements.",
+  },
+  {
+    icon: Users,
+    title: "Professional Training Programmes",
+    description:
+      "Structured programmes delivered over an agreed period to develop practical capabilities in selected engineering disciplines.",
+  },
+  {
+    icon: GraduationCap,
+    title: "University & Graduate Programmes",
+    description:
+      "Industry-oriented training initiatives designed for university students, graduates and early-career professionals.",
+  },
+  {
+    icon: Layers3,
+    title: "Customised Training Engagements",
+    description:
+      "Bespoke training programmes developed around your institution's objectives, technical environment and target participants.",
+  },
+];
+
+const deliveryOptions = [
+  {
+    icon: Building2,
+    title: "On-Site Training",
+    description:
+      "Training delivered at our offices, your organisation's premises or an agreed physical training venue.",
+  },
+  {
+    icon: Laptop,
+    title: "Live Online Training",
+    description:
+      "Instructor-led remote sessions with demonstrations, practical exercises and interactive engagement.",
+  },
+  {
+    icon: Network,
+    title: "Blended Training",
+    description:
+      "A combination of in-person or online instruction, guided practical work and independent learning.",
+  },
+];
+
+const process = [
+  {
+    number: "01",
+    title: "Initial Consultation",
+    description:
+      "We engage with your institution to understand its objectives, intended participants, technical requirements and expected outcomes.",
+  },
+  {
+    number: "02",
+    title: "Programme Development",
+    description:
+      "We develop a suitable training proposal covering the programme content, duration, delivery approach and implementation arrangements.",
+  },
+  {
+    number: "03",
+    title: "Training Delivery",
+    description:
+      "We deliver the agreed programme through structured instruction, practical demonstrations, guided exercises and assessments.",
+  },
+  {
+    number: "04",
+    title: "Evaluation & Completion",
+    description:
+      "We evaluate the training engagement and provide relevant completion documentation and feedback as agreed.",
+  },
+];
+
+const advantages = [
+  "Programmes aligned with institutional objectives",
+  "Practical and industry-oriented instruction",
+  "Customised course content and learning outcomes",
+  "Flexible training schedules and delivery models",
+  "Training for different professional experience levels",
+  "Experienced technical instructors",
+  "Structured practical exercises and assessments",
+  "Certificates of completion where applicable",
+];
+
+export default function CorporatePage() {
+  return (
+    <main className="min-h-screen bg-white text-slate-800">
+      {/* HERO */}
+      <section className="relative isolate overflow-hidden bg-[#061a38]">
+        <div className="absolute inset-0 -z-10">
+          <div className="absolute -right-32 -top-40 h-[600px] w-[600px] rounded-full bg-[#1262ad]/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-32 h-[500px] w-[500px] rounded-full bg-[#ed791c]/10 blur-3xl" />
+          <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)] [background-size:48px_48px]" />
+        </div>
+
+        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
+          <div className="max-w-4xl">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-blue-200">
+              <Handshake className="h-4 w-4" />
+              Institutional Partnerships
+            </div>
+
+            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Professional Engineering Training for
+              <span className="block text-blue-300">
+                Organisations & Institutions.
+              </span>
+            </h1>
+
+            <p className="mt-7 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
+              STACKGINEER Academy partners with corporations, universities,
+              government institutions and development organisations to deliver
+              practical, structured and industry-oriented professional
+              engineering education and technical capacity development.
+            </p>
+
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Link
+                href="/contact?type=institutional-partnership"
+                className="inline-flex items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#d96910]"
+              >
+                Discuss an Institutional Partnership
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <Link
+                href="/courses"
+                className="inline-flex items-center justify-center gap-3 rounded-md border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                Explore Our Courses
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-4 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              "Corporates & Enterprises",
+              "Universities & TVETs",
+              "Government Institutions",
+              "NGOs & Development Organisations",
+            ].map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-3 text-sm font-medium text-slate-200"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-300" />
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INTRODUCTION */}
+      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+              Working With Institutions
+            </p>
+            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#09234b] sm:text-4xl">
+              Developing technical capabilities that strengthen institutions.
+            </h2>
+          </div>
+
+          <div className="space-y-5 text-base leading-8 text-slate-600">
+            <p>
+              Technology continues to transform how organisations operate,
+              deliver services and create value. Building the right technical
+              capabilities within the workforce is therefore essential for
+              institutional growth, innovation and long-term competitiveness.
+            </p>
+            <p>
+              STACKGINEER Academy works with organisations and institutions to
+              design and deliver professional training programmes that address
+              real technical skills requirements. Our approach emphasises
+              practical knowledge, structured learning and the application of
+              engineering principles to real-world challenges.
+            </p>
+            <p>
+              Whether you are developing an existing workforce, preparing
+              university students for professional practice or strengthening
+              institutional technical capacity, we can work with you to develop
+              an appropriate training engagement.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* WHO WE WORK WITH */}
+      <section className="bg-slate-50 px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+              Our Institutional Partners
+            </p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+              Who We Work With
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-600">
+              We support different types of organisations through professional
+              training and customised technical capacity-development
+              initiatives.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            {audiences.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.number}
+                  className="group rounded-xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl sm:p-9"
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-blue-50 text-[#1262ad]">
+                      <Icon className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-bold tracking-widest text-slate-300">
+                      {item.number}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-7 text-xl font-bold text-[#09234b]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                    {item.description}
+                  </p>
+
+                  <ul className="mt-6 space-y-3 border-t border-slate-100 pt-6">
+                    {item.services.map((service) => (
+                      <li
+                        key={service}
+                        className="flex items-start gap-3 text-sm text-slate-600"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1262ad]" />
+                        {service}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* TRAINING DISCIPLINES */}
+      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+              Areas of Professional Training
+            </p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+              Engineering disciplines for modern organisations.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-600">
+              Our institutional training engagements draw from four core
+              professional engineering disciplines.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {disciplines.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-slate-200 p-7 transition hover:border-blue-200 hover:shadow-lg"
+                >
+                  <Icon className="h-8 w-8 text-[#1262ad]" />
+                  <h3 className="mt-6 text-lg font-bold text-[#09234b]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-9 text-center">
+            <Link
+              href="/courses"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#1262ad] transition hover:text-[#ed791c]"
+            >
+              Explore the course catalogue
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ENGAGEMENT TYPES */}
+      <section className="bg-[#09234b] px-6 py-20 text-white sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-300">
+              Institutional Training Solutions
+            </p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+              Training engagements designed around your institution.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-300">
+              We offer different engagement models depending on your
+              organisation's objectives, participants and preferred training
+              arrangements.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {engagementTypes.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-white/15 bg-white/[0.05] p-7 transition hover:bg-white/[0.09] sm:p-8"
+                >
+                  <Icon className="h-8 w-8 text-blue-300" />
+                  <h3 className="mt-6 text-xl font-bold">{item.title}</h3>
+                  <p className="mt-4 text-sm leading-7 text-slate-300">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* DELIVERY MODELS */}
+      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+              Flexible Delivery
+            </p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+              Training that works with your organisation.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-600">
+              We work with institutions to agree on suitable training
+              arrangements, schedules and delivery formats.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {deliveryOptions.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-slate-200 p-7"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-[#1262ad]">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-6 text-lg font-bold text-[#09234b]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* WHY STACKGINEER */}
+      <section className="bg-slate-50 px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+              The STACKGINEER Academy Approach
+            </p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+              More than training. Practical engineering capability.
+            </h2>
+            <p className="mt-6 text-base leading-8 text-slate-600">
+              Our focus is on helping individuals and teams develop skills they
+              can apply in professional environments. We emphasise practical
+              instruction, sound engineering principles and meaningful learning
+              outcomes rather than theoretical coverage alone.
+            </p>
+
+            <div className="mt-9 flex items-start gap-4 rounded-xl border border-blue-100 bg-blue-50 p-6">
+              <Target className="mt-1 h-6 w-6 shrink-0 text-[#1262ad]" />
+              <div>
+                <h3 className="font-bold text-[#09234b]">
+                  Training aligned with your objectives
+                </h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  Each institutional engagement begins with understanding the
+                  organisation's requirements and identifying the appropriate
+                  learning objectives.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {advantages.map((item) => (
+              <div
+                key={item}
+                className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-5"
+              >
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1262ad]" />
+                <span className="text-sm font-medium leading-6 text-slate-700">
+                  {item}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ENGAGEMENT PROCESS */}
+      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+              How We Work Together
+            </p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+              From institutional enquiry to programme delivery.
+            </h2>
+            <p className="mt-5 text-base leading-7 text-slate-600">
+              A structured engagement process helps ensure that every programme
+              is relevant, properly planned and aligned with your institution's
+              requirements.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {process.map((item) => (
+              <div key={item.number} className="relative">
+                <span className="text-4xl font-bold text-blue-100">
+                  {item.number}
+                </span>
+                <h3 className="mt-5 text-lg font-bold text-[#09234b]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="px-6 pb-20 sm:px-8 lg:px-12 lg:pb-24">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#061a38] px-7 py-16 sm:px-12 lg:px-16">
+          <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full bg-[#1262ad]/20 blur-3xl" />
+          <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+            <div className="max-w-3xl">
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-300">
+                Institutional & Corporate Enquiries
+              </p>
+              <h2 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl">
+                Let us develop the technical capabilities your institution
+                needs.
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
+                Whether you represent a corporation, university, government
+                institution or development organisation, we welcome the
+                opportunity to discuss your professional training requirements.
+              </p>
+            </div>
+
+            <Link
+              href="/contact?type=institutional-partnership"
+              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#d96910]"
+            >
+              Make an Enquiry
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
