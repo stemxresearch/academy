@@ -41,10 +41,9 @@ export interface LearningPath {
   companies: CompanyLogo[];
 }
 
-const baseLearningPaths: Omit<
-  LearningPath,
-  "heroImage" | "details" | "trainers" | "companies"
->[] = [
+type SectionType = "heroImage" | "details" | "trainers" | "companies";
+
+const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
   {
     slug: "python-scientific-data-applications",
     number: "01",
