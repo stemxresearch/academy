@@ -21,8 +21,8 @@ const mission: string = `
   software applications.
 `;
 
-const LEGAL_NAME = "STACKMORE LTD";
-const BRAND_NAME = "STACKMORE";
+const LEGAL_NAME = "STACKGINEER LTD";
+const BRAND_NAME = "STACKGINEER";
 export const BRAND_NAME_LOWER = BRAND_NAME.toLowerCase();
 const DOMAIN_NAME = `${BRAND_NAME_LOWER}h.com`;
 const DOMAIN_NAME_HTTPS = `https://${DOMAIN_NAME}`;

@@ -21,8 +21,13 @@ export default function TopNav() {
             </div>
 
             <div>
-              <div className="text-xl font-black tracking-tight text-slate-950">
-                {CONST_COMPANY.company.brandName}
+              <div className="text-xl font-semibold tracking-tight">
+                <span className="text-orange-600">
+                  {CONST_COMPANY.company.brandName.split("G")[0]}
+                </span>
+                <span className="text-sky-600">
+                  G{CONST_COMPANY.company.brandName.split("G")[1]}
+                </span>
               </div>
               <div className="-mt-1 text-end text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">
                 Academy
