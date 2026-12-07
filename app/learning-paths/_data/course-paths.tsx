@@ -45,7 +45,7 @@ type SectionType = "heroImage" | "details" | "trainers" | "companies";
 
 const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
   {
-    slug: "python-scientific-data-applications",
+    slug: "python-programming-for-scientific-and-data-applications",
     number: "01",
     title: "Python Programming for Scientific and Data Applications",
     category: "Professional Learning Path",
@@ -64,7 +64,7 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
       "Equip learners to write clean, efficient and maintainable Python code; develop applications for scientific and numerical computing; manage, process and analyze datasets; conduct exploratory data analysis; create meaningful data visualizations; and automate analytical processes and reporting.",
   },
   {
-    slug: "r-programming-scientific-data-applications",
+    slug: "r-programming-for-statistical-computing-and-data-analysis",
     number: "02",
     title: "R Programming for Statistical Computing and Data Analysis",
     category: "Professional Learning Path",
@@ -83,7 +83,7 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
       "Equip learners to write clean, efficient and maintainable R code; develop applications for numerical, statistical and scientific computing; manage, transform and analyze datasets; conduct exploratory data analysis; create meaningful and publication-quality data visualizations; and automate analytical workflows and reporting.",
   },
   {
-    slug: "business-intelligence-engineering-power-bi",
+    slug: "professional-business-intelligence-engineering-with-microsoft-power-bi",
     number: "09",
     title:
       "Professional Business Intelligence Engineering with Microsoft Power BI",
@@ -181,7 +181,7 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
       "Equip learners to engineer complete software products across the frontend, backend and database layers; integrate web interfaces with backend APIs; implement secure application architectures; containerize applications; establish automated testing and deployment pipelines; and deliver production-ready full-stack software solutions.",
   },
   {
-    slug: "cloud-devops-infrastructure-engineering",
+    slug: "cloud-devops-and-infrastructure-engineering",
     number: "05",
     title: "Cloud, DevOps & Infrastructure Engineering",
     category: "Professional Learning Path",
@@ -277,12 +277,12 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
   },
 ];
 
-
 const trainerProfiles: Omit<Trainer, "courses">[] = [
   {
     slug: "alex-morgan",
     name: "Alex Morgan",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=700&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=700&fit=crop",
     bio: (
       <>
         <p>
@@ -291,7 +291,8 @@ const trainerProfiles: Omit<Trainer, "courses">[] = [
         </p>
         <p className="mt-3">
           His professional interests include software architecture, engineering
-          best practices, system design and mentoring software engineering teams.
+          best practices, system design and mentoring software engineering
+          teams.
         </p>
       </>
     ),
@@ -300,7 +301,8 @@ const trainerProfiles: Omit<Trainer, "courses">[] = [
   {
     slug: "sarah-williams",
     name: "Sarah Williams",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=700&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=700&fit=crop",
     bio: (
       <>
         <p>
@@ -319,12 +321,42 @@ const trainerProfiles: Omit<Trainer, "courses">[] = [
 ];
 
 const companyLogos: CompanyLogo[] = [
-  { name: "Microsoft", initials: "Microsoft", background: "#F3F4F6", foreground: "#5E5E5E" },
-  { name: "Google", initials: "Google", background: "#F3F4F6", foreground: "#4285F4" },
-  { name: "Amazon", initials: "amazon", background: "#F3F4F6", foreground: "#232F3E" },
-  { name: "IBM", initials: "IBM", background: "#F3F4F6", foreground: "#1261A0" },
-  { name: "Oracle", initials: "ORACLE", background: "#F3F4F6", foreground: "#C74634" },
-  { name: "NVIDIA", initials: "NVIDIA", background: "#F3F4F6", foreground: "#76B900" },
+  {
+    name: "Microsoft",
+    initials: "Microsoft",
+    background: "#F3F4F6",
+    foreground: "#5E5E5E",
+  },
+  {
+    name: "Google",
+    initials: "Google",
+    background: "#F3F4F6",
+    foreground: "#4285F4",
+  },
+  {
+    name: "Amazon",
+    initials: "amazon",
+    background: "#F3F4F6",
+    foreground: "#232F3E",
+  },
+  {
+    name: "IBM",
+    initials: "IBM",
+    background: "#F3F4F6",
+    foreground: "#1261A0",
+  },
+  {
+    name: "Oracle",
+    initials: "ORACLE",
+    background: "#F3F4F6",
+    foreground: "#C74634",
+  },
+  {
+    name: "NVIDIA",
+    initials: "NVIDIA",
+    background: "#F3F4F6",
+    foreground: "#76B900",
+  },
 ];
 
 const heroImages = [
@@ -339,41 +371,73 @@ const heroImages = [
 ];
 
 const demonstrationFees = [
-  "KES 85,000", "KES 95,000", "KES 110,000", "KES 150,000",
-  "KES 160,000", "KES 180,000", "KES 90,000", "KES 120,000",
+  "KES 85,000",
+  "KES 95,000",
+  "KES 110,000",
+  "KES 150,000",
+  "KES 160,000",
+  "KES 180,000",
+  "KES 90,000",
+  "KES 120,000",
 ];
 
 const demonstrationDurations = [
-  "8 weeks", "12 weeks", "12 weeks", "20 weeks",
-  "16 weeks", "24 weeks", "8 weeks", "12 weeks",
+  "8 weeks",
+  "12 weeks",
+  "12 weeks",
+  "20 weeks",
+  "16 weeks",
+  "24 weeks",
+  "8 weeks",
+  "12 weeks",
+];
+
+
+const demonstrationStartData = [
+  "96 hours",
+  "144 hours",
+  "144 hours",
+  "240 hours",
+  "192 hours",
+  "288 hours",
+  "96 hours",
+  "144 hours",
 ];
 
 const demonstrationHours = [
-  "96 hours", "144 hours", "144 hours", "240 hours",
-  "192 hours", "288 hours", "96 hours", "144 hours",
+  "96 hours",
+  "144 hours",
+  "144 hours",
+  "240 hours",
+  "192 hours",
+  "288 hours",
+  "96 hours",
+  "144 hours",
 ];
 
-export const learningPaths: LearningPath[] = baseLearningPaths.map((path, index) => {
-  const midpoint = Math.ceil(path.courses.length / 2);
+export const learningPaths: LearningPath[] = baseLearningPaths.map(
+  (path, index) => {
+    const midpoint = Math.ceil(path.courses.length / 2);
 
-  return {
-    ...path,
-    heroImage: heroImages[index],
-    details: {
-      start: "15 February 2027",
-      duration: demonstrationDurations[index],
-      hours: demonstrationHours[index],
-      fee: demonstrationFees[index],
-      registration: `/register?path=${path.slug}`,
-      inquiry: `/contact?subject=${encodeURIComponent(`Inquiry: ${path.title}`)}`,
-    },
-    trainers: [
-      { ...trainerProfiles[0], courses: path.courses.slice(0, midpoint) },
-      { ...trainerProfiles[1], courses: path.courses.slice(midpoint) },
-    ],
-    companies: companyLogos,
-  };
-});
+    return {
+      ...path,
+      heroImage: heroImages[index],
+      details: {
+        start: demonstrationStartData[index],
+        duration: demonstrationDurations[index],
+        hours: demonstrationHours[index],
+        fee: demonstrationFees[index],
+        registration: `/register?path=${path.slug}`,
+        inquiry: `/contact?subject=${encodeURIComponent(`Inquiry: ${path.title}`)}`,
+      },
+      trainers: [
+        { ...trainerProfiles[0], courses: path.courses.slice(0, midpoint) },
+        { ...trainerProfiles[1], courses: path.courses.slice(midpoint) },
+      ],
+      companies: companyLogos,
+    };
+  },
+);
 
 export function getLearningPath(slug: string) {
   return learningPaths.find((path) => path.slug === slug);

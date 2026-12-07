@@ -19,33 +19,34 @@ import {
   Layers3,
   CodeXml,
 } from "lucide-react";
+import { CONST_COMPANY } from "@/config/company";
 
 const disciplines = [
   {
     number: "01",
     icon: Code2,
-    title: "Software Engineering",
+    title: CONST_COMPANY.branding.brandNames.software,
     description:
       "Developing the knowledge and practical skills required to design, build, test, deploy and maintain professional software applications and systems.",
   },
   {
     number: "02",
     icon: BrainCircuit,
-    title: "AI Engineering",
+    title: CONST_COMPANY.branding.brandNames.ai,
     description:
       "Preparing professionals to understand, develop and integrate artificial intelligence capabilities into modern applications and technology solutions.",
   },
   {
     number: "03",
     icon: Database,
-    title: "Data Engineering & Analytics",
+    title: CONST_COMPANY.branding.brandNames.data,
     description:
       "Building capabilities in data management, processing, analysis, visualisation and the development of reliable data-driven systems.",
   },
   {
     number: "04",
     icon: Cloud,
-    title: "Cloud Engineering",
+    title: CONST_COMPANY.branding.brandNames.cloud,
     description:
       "Developing the expertise required to deploy, operate, secure and scale modern applications and infrastructure in cloud environments.",
   },
@@ -132,9 +133,9 @@ export default function AboutPage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-[#061a38]">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute -right-40 -top-40 h-[650px] w-[650px] rounded-full bg-[#1262ad]/20 blur-3xl" />
-          <div className="absolute -bottom-48 -left-40 h-[550px] w-[550px] rounded-full bg-[#ed791c]/10 blur-3xl" />
-          <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)] [background-size:48px_48px]" />
+          <div className="absolute -right-40 -top-40 h-162.5 w-162.5 rounded-full bg-[#1262ad]/20 blur-3xl" />
+          <div className="absolute -bottom-48 -left-40 h-137.5 w-137.5 rounded-full bg-[#ed791c]/10 blur-3xl" />
+          <div className="absolute inset-0 opacity-[0.07] bg-[linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
@@ -301,7 +302,7 @@ export default function AboutPage() {
       {/* VISION AND MISSION */}
       <section className="bg-slate-50 px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
               Our Direction
             </p>
@@ -324,9 +325,8 @@ export default function AboutPage() {
                 Our Vision
               </p>
 
-              <h3 className="mt-5 text-2xl font-bold leading-relaxed sm:text-3xl">
-                To become a globally recognised centre of excellence in
-                professional engineering education.
+              <h3 className="mt-5 text-lg leading-relaxed">
+                {CONST_COMPANY.purpose.vision}
               </h3>
 
               <p className="mt-6 text-sm leading-7 text-slate-300">
@@ -346,9 +346,8 @@ export default function AboutPage() {
                 Our Mission
               </p>
 
-              <h3 className="mt-5 text-2xl font-bold leading-relaxed text-[#09234b] sm:text-3xl">
-                To develop competent professionals through structured, practical
-                and industry-oriented engineering education.
+              <h3 className="mt-5 text-lg leading-relaxed">
+                {CONST_COMPANY.purpose.mission}
               </h3>
 
               <p className="mt-6 text-sm leading-7 text-slate-600">
@@ -441,7 +440,7 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] p-7 transition hover:bg-white/[0.08]"
+                  className="rounded-xl border border-white/10 bg-white/4 p-7 transition hover:bg-white/8"
                 >
                   <Icon className="h-8 w-8 text-blue-300" />
 

@@ -36,7 +36,7 @@ const TOPRIGHT_CTA_LABEL = isSTEMFARDFrontier
   : "Referral Partners";
 
 const DESCRIPTION = `${BRAND_NAME} delivers professional software 
-engineering, artificial intelligence, data engineering and intelligence, 
+engineering, artificial intelligence, data engineering and analytics, 
 cloud infrastructure, and professional technology training. We design, 
 engineer, and deploy scalable, reliable, and high-performance technology 
 solutions that solve complex problems, accelerate innovation, strengthen 
@@ -101,8 +101,16 @@ export const CONST_COMPANY = {
   // Branding
   branding: {
     tagline: `A Professional Engineering Education Initiative of ${LEGAL_NAME}`,
-    brands: ["Frontend", "Backend", "Full-Stack"],
-    taglineAction: ["Design", "Engineer", "Deploy", "Scale"],
+    brands: ["Software", "AI", "Data", "Cloud", "Academy"],
+    brandsExpanded:
+      "Software Engineering, AI Engineering, Data Engineering & Analytics and Cloud Engineering",
+    brandNames: {
+      software: "Software Engineering",
+      ai: "AI Engineering",
+      data: "Data Engineering & Analytics",
+      cloud: "Cloud Engineering",
+    },
+    taglineAction: ["Learn", "Engineer", "Innovate"],
     metadataImage: `/images/general/metadata/${BRAND_NAME}.png`,
   },
 

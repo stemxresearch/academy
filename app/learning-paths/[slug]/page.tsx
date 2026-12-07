@@ -1,4 +1,6 @@
+
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,9 +48,18 @@ export async function generateMetadata({
   };
 }
 
-export default async function LearningPathPage({ params }: PageProps) {
+export default function LearningPathPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<LearningPathLoading />}>
+      <LearningPathContent params={params} />
+    </Suspense>
+  );
+}
+
+async function LearningPathContent({ params }: PageProps) {
   const { slug } = await params;
   const path = getLearningPath(slug);
+
   if (!path) notFound();
 
   const curriculumCourses = path.courses.map((title) => ({
@@ -247,16 +258,16 @@ export default async function LearningPathPage({ params }: PageProps) {
                   learning.
                 </li>
                 <li className="font-semibold italic">
-                  Are primarily interested in obtaining certificates rather than
-                  acquiring practical skills.
+                  Are primarily interested in obtaining certificates rather
+                  than acquiring practical skills.
                 </li>
                 <li>
                   Are unwilling to work through challenging concepts and
                   technical problems.
                 </li>
                 <li>
-                  Expect shortcuts instead of engaging in hands-on exercises and
-                  projects.
+                  Expect shortcuts instead of engaging in hands-on exercises
+                  and projects.
                 </li>
                 <li>
                   Are unwilling to take responsibility for their own learning
@@ -266,9 +277,9 @@ export default async function LearningPathPage({ params }: PageProps) {
 
               <p className="mt-3 text-sm leading-6 text-amber-950">
                 At STACKGINEER Academy, the objective is not simply to complete
-                courses or collect certificates. It is to develop the knowledge,
-                technical competence and practical experience required to
-                engineer real-world solutions.
+                courses or collect certificates. It is to develop the
+                knowledge, technical competence and practical experience
+                required to engineer real-world solutions.
               </p>
             </div>
           </div>
@@ -337,8 +348,8 @@ export default async function LearningPathPage({ params }: PageProps) {
                   {path.capstone}
                 </h3>
                 <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-                  Apply the knowledge and competencies developed throughout the
-                  learning path to the capstone project described above.
+                  Apply the knowledge and competencies developed throughout
+                  the learning path to the capstone project described above.
                 </p>
               </div>
             </div>
@@ -356,8 +367,8 @@ export default async function LearningPathPage({ params }: PageProps) {
             Learn from experienced engineering professionals
           </h2>
           <p className="mt-4 leading-7 text-slate-600">
-            Meet the trainers assigned to the courses in this learning path and
-            explore the subjects they handle.
+            Meet the trainers assigned to the courses in this learning path
+            and explore the subjects they handle.
           </p>
         </div>
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
@@ -564,6 +575,43 @@ export default async function LearningPathPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+    </main>
+  );
+}
+
+function LearningPathLoading() {
+  return (
+    <main className="min-h-screen bg-white text-slate-900">
+      {/* Breadcrumb placeholder */}
+      <div className="border-b border-slate-200">
+        <div className="mx-auto max-w-7xl px-6 py-4 lg:px-8">
+          <div className="h-4 w-64 animate-pulse rounded bg-slate-200" />
+        </div>
+      </div>
+
+      {/* Hero placeholder */}
+      <section className="bg-slate-950">
+        <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32">
+          <div className="max-w-4xl animate-pulse space-y-6">
+            <div className="h-8 w-40 rounded-full bg-white/10" />
+            <div className="h-12 w-3/4 rounded bg-white/10" />
+            <div className="h-5 w-2/3 rounded bg-white/10" />
+            <div className="h-5 w-1/2 rounded bg-white/10" />
+            <div className="flex gap-4 pt-4">
+              <div className="h-12 w-36 rounded-lg bg-white/10" />
+              <div className="h-12 w-36 rounded-lg bg-white/10" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Content placeholders */}
+      <div className="mx-auto max-w-7xl space-y-12 px-6 py-12 lg:px-8">
+        <div className="h-28 animate-pulse rounded-2xl bg-slate-100" />
+        <div className="h-64 animate-pulse rounded-2xl bg-slate-100" />
+        <div className="h-96 animate-pulse rounded-2xl bg-slate-100" />
+        <div className="h-64 animate-pulse rounded-2xl bg-slate-100" />
+      </div>
     </main>
   );
 }

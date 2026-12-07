@@ -15,13 +15,7 @@ import {
   Presentation,
   Laptop,
   Network,
-  BookOpen,
   Target,
-  ClipboardCheck,
-  BriefcaseBusiness,
-  CalendarDays,
-  BadgeCheck,
-  Lightbulb,
   Handshake,
   Layers3,
 } from "lucide-react";
@@ -200,13 +194,13 @@ const advantages = [
 
 export default function CorporatePage() {
   return (
-    <main className="min-h-screen bg-white text-slate-800">
+    <main className="min-h-screen bg-white text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-200">
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-[#061a38]">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute -right-32 -top-40 h-[600px] w-[600px] rounded-full bg-[#1262ad]/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-32 h-[500px] w-[500px] rounded-full bg-[#ed791c]/10 blur-3xl" />
-          <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)] [background-size:48px_48px]" />
+          <div className="absolute -right-32 -top-40 h-150 w-150 rounded-full bg-[#1262ad]/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-32 h-125 w-125 rounded-full bg-[#ed791c]/10 blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)] opacity-[0.07]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
@@ -233,7 +227,7 @@ export default function CorporatePage() {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/contact?type=institutional-partnership"
-                className="inline-flex items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#d96910]"
+                className="inline-flex items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
               >
                 Discuss an Institutional Partnership
                 <ArrowRight className="h-4 w-4" />
@@ -241,7 +235,7 @@ export default function CorporatePage() {
 
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-3 rounded-md border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-3 rounded-md border border-white/25 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Explore Our Courses
                 <ArrowUpRight className="h-4 w-4" />
@@ -269,18 +263,18 @@ export default function CorporatePage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               Working With Institutions
             </p>
-            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               Developing technical capabilities that strengthen institutions.
             </h2>
           </div>
 
-          <div className="space-y-5 text-base leading-8 text-slate-600">
+          <div className="space-y-5 text-base leading-8 text-slate-600 dark:text-slate-400">
             <p>
               Technology continues to transform how organisations operate,
               deliver services and create value. Building the right technical
@@ -305,16 +299,16 @@ export default function CorporatePage() {
       </section>
 
       {/* WHO WE WORK WITH */}
-      <section className="bg-slate-50 px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="bg-slate-50 px-6 py-20 transition-colors duration-300 dark:bg-slate-900/50 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               Our Institutional Partners
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               Who We Work With
             </h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">
+            <p className="mt-5 text-base leading-7 text-slate-600 dark:text-slate-400">
               We support different types of organisations through professional
               training and customised technical capacity-development
               initiatives.
@@ -328,31 +322,31 @@ export default function CorporatePage() {
               return (
                 <div
                   key={item.number}
-                  className="group rounded-xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl sm:p-9"
+                  className="group rounded-xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-900 sm:p-9"
                 >
                   <div className="flex items-start justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-blue-50 text-[#1262ad]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-blue-50 text-[#1262ad] dark:bg-blue-950/60 dark:text-blue-400">
                       <Icon className="h-7 w-7" />
                     </div>
-                    <span className="text-sm font-bold tracking-widest text-slate-300">
+                    <span className="text-sm font-bold tracking-widest text-slate-300 dark:text-slate-600">
                       {item.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-7 text-xl font-bold text-[#09234b]">
+                  <h3 className="mt-7 text-xl font-bold text-[#09234b] dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                  <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
 
-                  <ul className="mt-6 space-y-3 border-t border-slate-100 pt-6">
+                  <ul className="mt-6 space-y-3 border-t border-slate-100 pt-6 dark:border-slate-800">
                     {item.services.map((service) => (
                       <li
                         key={service}
-                        className="flex items-start gap-3 text-sm text-slate-600"
+                        className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-400"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1262ad]" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1262ad] dark:text-blue-400" />
                         {service}
                       </li>
                     ))}
@@ -365,16 +359,16 @@ export default function CorporatePage() {
       </section>
 
       {/* TRAINING DISCIPLINES */}
-      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               Areas of Professional Training
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               Engineering disciplines for modern organisations.
             </h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">
+            <p className="mt-5 text-base leading-7 text-slate-600 dark:text-slate-400">
               Our institutional training engagements draw from four core
               professional engineering disciplines.
             </p>
@@ -387,13 +381,13 @@ export default function CorporatePage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-slate-200 p-7 transition hover:border-blue-200 hover:shadow-lg"
+                  className="rounded-xl border border-slate-200 p-7 transition duration-300 hover:border-blue-200 hover:shadow-lg dark:border-slate-800 dark:hover:border-blue-900 dark:hover:shadow-black/20"
                 >
-                  <Icon className="h-8 w-8 text-[#1262ad]" />
-                  <h3 className="mt-6 text-lg font-bold text-[#09234b]">
+                  <Icon className="h-8 w-8 text-[#1262ad] dark:text-blue-400" />
+                  <h3 className="mt-6 text-lg font-bold text-[#09234b] dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                  <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
                 </div>
@@ -404,7 +398,7 @@ export default function CorporatePage() {
           <div className="mt-9 text-center">
             <Link
               href="/courses"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#1262ad] transition hover:text-[#ed791c]"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#1262ad] transition hover:text-[#ed791c] dark:text-blue-400 dark:hover:text-orange-400"
             >
               Explore the course catalogue
               <ArrowRight className="h-4 w-4" />
@@ -414,13 +408,13 @@ export default function CorporatePage() {
       </section>
 
       {/* ENGAGEMENT TYPES */}
-      <section className="bg-[#09234b] px-6 py-20 text-white sm:px-8 lg:px-12 lg:py-24">
+      <section className="bg-[#09234b] px-6 py-20 text-white transition-colors duration-300 dark:bg-[#06152e] sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-300">
               Institutional Training Solutions
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Training engagements designed around your institution.
             </h2>
             <p className="mt-5 text-base leading-7 text-slate-300">
@@ -437,10 +431,12 @@ export default function CorporatePage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-white/15 bg-white/[0.05] p-7 transition hover:bg-white/[0.09] sm:p-8"
+                  className="rounded-xl border border-white/15 bg-white/5 p-7 transition duration-300 hover:bg-white/10 sm:p-8"
                 >
                   <Icon className="h-8 w-8 text-blue-300" />
-                  <h3 className="mt-6 text-xl font-bold">{item.title}</h3>
+                  <h3 className="mt-6 text-xl font-bold text-white">
+                    {item.title}
+                  </h3>
                   <p className="mt-4 text-sm leading-7 text-slate-300">
                     {item.description}
                   </p>
@@ -452,16 +448,16 @@ export default function CorporatePage() {
       </section>
 
       {/* DELIVERY MODELS */}
-      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               Flexible Delivery
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               Training that works with your organisation.
             </h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">
+            <p className="mt-5 text-base leading-7 text-slate-600 dark:text-slate-400">
               We work with institutions to agree on suitable training
               arrangements, schedules and delivery formats.
             </p>
@@ -474,15 +470,15 @@ export default function CorporatePage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-slate-200 p-7"
+                  className="rounded-xl border border-slate-200 p-7 transition-colors duration-300 dark:border-slate-800"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-[#1262ad]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-[#1262ad] dark:bg-blue-950/60 dark:text-blue-400">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-6 text-lg font-bold text-[#09234b]">
+                  <h3 className="mt-6 text-lg font-bold text-[#09234b] dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                  <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
                 </div>
@@ -493,29 +489,29 @@ export default function CorporatePage() {
       </section>
 
       {/* WHY STACKGINEER */}
-      <section className="bg-slate-50 px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="bg-slate-50 px-6 py-20 transition-colors duration-300 dark:bg-slate-900/50 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               The STACKGINEER Academy Approach
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               More than training. Practical engineering capability.
             </h2>
-            <p className="mt-6 text-base leading-8 text-slate-600">
+            <p className="mt-6 text-base leading-8 text-slate-600 dark:text-slate-400">
               Our focus is on helping individuals and teams develop skills they
               can apply in professional environments. We emphasise practical
               instruction, sound engineering principles and meaningful learning
               outcomes rather than theoretical coverage alone.
             </p>
 
-            <div className="mt-9 flex items-start gap-4 rounded-xl border border-blue-100 bg-blue-50 p-6">
-              <Target className="mt-1 h-6 w-6 shrink-0 text-[#1262ad]" />
+            <div className="mt-9 flex items-start gap-4 rounded-xl border border-blue-100 bg-blue-50 p-6 transition-colors duration-300 dark:border-blue-900/50 dark:bg-blue-950/30">
+              <Target className="mt-1 h-6 w-6 shrink-0 text-[#1262ad] dark:text-blue-400" />
               <div>
-                <h3 className="font-bold text-[#09234b]">
+                <h3 className="font-bold text-[#09234b] dark:text-white">
                   Training aligned with your objectives
                 </h3>
-                <p className="mt-2 text-sm leading-7 text-slate-600">
+                <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
                   Each institutional engagement begins with understanding the
                   organisation's requirements and identifying the appropriate
                   learning objectives.
@@ -528,10 +524,10 @@ export default function CorporatePage() {
             {advantages.map((item) => (
               <div
                 key={item}
-                className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-5"
+                className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-5 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900"
               >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1262ad]" />
-                <span className="text-sm font-medium leading-6 text-slate-700">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1262ad] dark:text-blue-400" />
+                <span className="text-sm font-medium leading-6 text-slate-700 dark:text-slate-300">
                   {item}
                 </span>
               </div>
@@ -541,16 +537,16 @@ export default function CorporatePage() {
       </section>
 
       {/* ENGAGEMENT PROCESS */}
-      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               How We Work Together
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               From institutional enquiry to programme delivery.
             </h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">
+            <p className="mt-5 text-base leading-7 text-slate-600 dark:text-slate-400">
               A structured engagement process helps ensure that every programme
               is relevant, properly planned and aligned with your institution's
               requirements.
@@ -560,13 +556,13 @@ export default function CorporatePage() {
           <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((item) => (
               <div key={item.number} className="relative">
-                <span className="text-4xl font-bold text-blue-100">
+                <span className="text-4xl font-bold text-blue-100 dark:text-blue-950">
                   {item.number}
                 </span>
-                <h3 className="mt-5 text-lg font-bold text-[#09234b]">
+                <h3 className="mt-5 text-lg font-bold text-[#09234b] dark:text-white">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
+                <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">
                   {item.description}
                 </p>
               </div>
@@ -576,7 +572,7 @@ export default function CorporatePage() {
       </section>
 
       {/* CTA */}
-      <section className="px-6 pb-20 sm:px-8 lg:px-12 lg:pb-24">
+      <section className="px-6 pb-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:pb-24">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#061a38] px-7 py-16 sm:px-12 lg:px-16">
           <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full bg-[#1262ad]/20 blur-3xl" />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">

@@ -99,7 +99,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-slate-950 text-white">
+    <footer className="bg-slate-950 text-white border-t border-slate-800">
       <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:px-10">
         <div className="grid gap-8 border-b border-slate-800 pb-8 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           {/* Brand */}

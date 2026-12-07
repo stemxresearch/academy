@@ -2,16 +2,11 @@
 
 import { GradientDivider } from "@/components/Includes/GradientDivider";
 import {
-  BarChart3,
   CheckCircle2,
   ClipboardCheck,
-  FileBarChart,
-  GraduationCap,
   GraduationCapIcon,
-  Search,
   ShieldCheckIcon,
   Target,
-  TrendingUp,
 } from "lucide-react";
 
 interface ProcessStep {
@@ -21,7 +16,6 @@ interface ProcessStep {
   icon: React.ElementType;
   items?: string[];
 }
-
 
 const processSteps: ProcessStep[] = [
   {
@@ -140,10 +134,9 @@ function ProcessStepCard({
 
 export default function OrganizationsCapabilityProcess() {
   return (
-    <section className="">
+    <section>
       <div className="relative mx-auto max-w-7xl px-0 lg:px-10">
-        {/* Process */}
-        <div className="mx-auto -mb-4 md:-mb-8 mt-8 md:mt-0 max-w-4xl">
+        <div className="mx-auto -mb-4 mt-8 max-w-4xl md:-mb-8 md:mt-0">
           {processSteps.map((step, index) => (
             <ProcessStepCard
               key={step.number}

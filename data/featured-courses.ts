@@ -1,28 +1,29 @@
-import { Layers3, Monitor, Server } from "lucide-react";
+import { BarChart2Icon, BarChart3Icon, BarChartIcon, Layers3, Monitor, Server } from "lucide-react";
+import { FaMobile, FaPython } from "react-icons/fa";
 
 export const featuredCourses = [
   {
-    category: "Programming Languages",
-    title: "Python Programming for Software Engineering",
+    category: "Data Engineering & Analytics",
+    title: "Python Programming for Scientific and Data Applications",
     level: "Intermediate",
     duration: "2 Weeks",
-    href: "/courses/xxxx",
-    icon: Server,
+    href: "/learning-paths/python-programming-for-scientific-and-data-applications",
+    icon: FaPython,
   },
   {
-    category: "Mobile Application Engineering",
+    category: "Data Engineering & Analytics",
+    title: "Professional Business Intelligence Engineering with Microsoft Power BI",
+    level: "Advanced",
+    duration: "4 Weeks",
+    href: "/learning-paths/professional-business-intelligence-engineering-with-microsoft-power-bi",
+    icon: BarChart3Icon,
+  },
+  {
+    category: "Software Engineering",
     title: "Cross-Platform Mobile Engineering with Flutter and Dart",
     level: "Advanced",
     duration: "2 Weeks",
-    href: "/courses/xxxx",
-    icon: Monitor,
-  },
-  {
-    category: "Software Libraries & SDKs",
-    title: "Python Package Engineering: Build, Publish and Maintain Libraries",
-    level: "Advanced",
-    duration: "4 Weeks",
-    href: "/courses/xxxx",
-    icon: Layers3,
+    href: "/learning-paths/mobile-application-engineering",
+    icon: FaMobile,
   },
 ];

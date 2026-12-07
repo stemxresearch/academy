@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/context/ThemeContext";
 import TopNav from "@/components/Layout/TopNav";
 import Footer from "@/components/Layout/Footer";
 import { CONST_COMPANY } from "@/config/company";
@@ -27,11 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <TopNav />
-        <div className="min-h-60">
-          {children}
-        </div>
-        <Footer />
+        <ThemeProvider>
+          <TopNav />
+          <div className="min-h-54">{children}</div>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
