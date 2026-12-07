@@ -5,6 +5,7 @@ import {
   BrainCircuit,
   CheckCircle,
   Code2,
+  GraduationCapIcon,
   Terminal,
   Zap,
 } from "lucide-react";
@@ -38,7 +39,7 @@ export default function HeroSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:py-16">
         <div>
           <div className="mb-8 inline-flex items-center gap-2 uppercase rounded-full border border-blue-200 bg-blue-50/90 px-4 py-2 text-xs font-semibold tracking-wide text-blue-700 shadow-sm backdrop-blur-md dark:border-blue-400/20 dark:bg-slate-900/70 dark:text-blue-300">
-            <span className="h-2 w-2 rounded-full bg-blue-500" />
+            <GraduationCapIcon className="h-4 w-4" />
             Professional Engineering Education
           </div>
 

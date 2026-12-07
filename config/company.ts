@@ -140,6 +140,7 @@ export const CONST_COMPANY = {
   contact: {
     emailGmail: "mathematics208@gmail.com",
     emailInfo: `info@${DOMAIN_NAME}`,
+    emailAcademy: `academy@${DOMAIN_NAME}`,
     emailHello: `hello@${DOMAIN_NAME}`,
     emailPartners: `partners@${DOMAIN_NAME}`,
     emailOrganizations: `organizations@${DOMAIN_NAME}`,

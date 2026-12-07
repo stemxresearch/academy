@@ -19,6 +19,7 @@ import {
   Handshake,
   Layers3,
 } from "lucide-react";
+import HeroSection from "@/components/Sections/AcademyHeroSection";
 
 const audiences = [
   {
@@ -196,38 +197,40 @@ export default function CorporatePage() {
   return (
     <main className="min-h-screen bg-white text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-200">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#061a38]">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute -right-32 -top-40 h-150 w-150 rounded-full bg-[#1262ad]/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-32 h-125 w-125 rounded-full bg-[#ed791c]/10 blur-3xl" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)] opacity-[0.07]" />
-        </div>
-
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <HeroSection
+        image="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=2200&q=90"
+        imagePosition="center 25%"
+        variant="right"
+      >
+        <div>
           <div className="max-w-4xl">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-blue-200">
+            {/* Hero badge */}
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-blue-700 shadow-sm backdrop-blur-md dark:border-blue-400/20 dark:bg-slate-900/70 dark:text-blue-300">
               <Handshake className="h-4 w-4" />
               Institutional Partnerships
             </div>
 
-            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Professional Engineering Training for
-              <span className="block text-blue-300">
+            {/* Hero heading */}
+            <h1 className="text-4xl font-bold leading-[1.12] tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
+              Professional Engineering Training for Corporates{" "}
+              <span className="block text-blue-600 dark:text-blue-300">
                 Organisations & Institutions.
               </span>
             </h1>
 
-            <p className="mt-7 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">
+            {/* Hero description */}
+            <p className="mt-7 max-w-3xl text-base leading-8 text-slate-700 dark:text-slate-300 sm:text-lg">
               STACKGINEER Academy partners with corporations, universities,
               government institutions and development organisations to deliver
               practical, structured and industry-oriented professional
               engineering education and technical capacity development.
             </p>
 
+            {/* Hero actions */}
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/contact?type=institutional-partnership"
-                className="inline-flex items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
               >
                 Discuss an Institutional Partnership
                 <ArrowRight className="h-4 w-4" />
@@ -235,7 +238,7 @@ export default function CorporatePage() {
 
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-3 rounded-md border border-white/25 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-3 rounded-full border border-slate-300 bg-white/60 px-7 py-3 text-sm font-semibold text-slate-800 backdrop-blur-sm transition hover:border-blue-300 hover:bg-white/80 dark:border-white/25 dark:bg-slate-900/40 dark:text-white dark:hover:border-white/40 dark:hover:bg-white/10"
               >
                 Explore Our Courses
                 <ArrowUpRight className="h-4 w-4" />
@@ -243,7 +246,8 @@ export default function CorporatePage() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-4 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Hero audience highlights */}
+          <div className="mt-16 grid gap-4 border-t border-slate-300/80 pt-8 dark:border-white/15 sm:grid-cols-2 lg:grid-cols-4">
             {[
               "Corporates & Enterprises",
               "Universities & TVETs",
@@ -252,15 +256,15 @@ export default function CorporatePage() {
             ].map((item) => (
               <div
                 key={item}
-                className="flex items-center gap-3 text-sm font-medium text-slate-200"
+                className="flex items-center gap-3 text-sm font-medium text-slate-700 dark:text-slate-200"
               >
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-300" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-300" />
                 {item}
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </HeroSection>
 
       {/* INTRODUCTION */}
       <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-24">
@@ -575,6 +579,7 @@ export default function CorporatePage() {
       <section className="px-6 pb-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:pb-24">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#061a38] px-7 py-16 sm:px-12 lg:px-16">
           <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full bg-[#1262ad]/20 blur-3xl" />
+
           <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
             <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-300">

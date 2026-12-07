@@ -129,16 +129,35 @@ const commitments = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white text-slate-800">
+    <main className="min-h-screen bg-white text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-200">
       {/* HERO */}
+
       <section className="relative isolate overflow-hidden bg-[#061a38]">
+        {/* Background image */}
         <div className="absolute inset-0 -z-10">
-          <div className="absolute -right-40 -top-40 h-162.5 w-162.5 rounded-full bg-[#1262ad]/20 blur-3xl" />
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage:
+                "url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2400&q=85')",
+              backgroundPosition: "center 45%",
+            }}
+          />
+
+          {/* Gradient overlays: darker on the left, clearer on the right */}
+          <div className="absolute inset-0 bg-linear-to-r from-[#061a38]/95 via-[#061a38]/65 to-[#061a38]/15" />
+
+          <div className="absolute inset-0 bg-linear-to-t from-[#061a38]/65 via-transparent to-[#061a38]/20" />
+
+          {/* Decorative accents */}
+          <div className="absolute -right-40 -top-40 h-162.5 w-162.5 rounded-full bg-[#1262ad]/15 blur-3xl" />
           <div className="absolute -bottom-48 -left-40 h-137.5 w-137.5 rounded-full bg-[#ed791c]/10 blur-3xl" />
-          <div className="absolute inset-0 opacity-[0.07] bg-[linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)]" />
+
+          {/* Subtle grid texture */}
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)] opacity-[0.05]" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
+        <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12 lg:py-16">
           <div className="max-w-4xl">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-200">
               <GraduationCap className="h-4 w-4" />
@@ -179,28 +198,30 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-20 grid gap-5 border-t border-white/15 pt-8 sm:grid-cols-3">
+          <div className="mt-12 grid gap-5 border-t border-white/15 pt-8 sm:grid-cols-3">
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-blue-300">
                 Our Focus
               </p>
-              <p className="mt-3 text-lg font-bold text-white">
+              <p className="mt-3 text-sm tracking-wider font-semibold text-white">
                 Professional Engineering Education
               </p>
             </div>
+
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-blue-300">
                 Our Approach
               </p>
-              <p className="mt-3 text-lg font-bold text-white">
+              <p className="mt-3 text-sm tracking-wider font-semibold text-white">
                 Structured, Practical & Progressive Learning
               </p>
             </div>
+
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-blue-300">
                 Our Ambition
               </p>
-              <p className="mt-3 text-lg font-bold text-white">
+              <p className="mt-3 text-sm tracking-wider font-semibold text-white">
                 Developing the Next Generation of Engineers
               </p>
             </div>
@@ -209,19 +230,19 @@ export default function AboutPage() {
       </section>
 
       {/* WHO WE ARE */}
-      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               Who We Are
             </p>
 
-            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               Education for people who want to engineer technology, not just use
               it.
             </h2>
 
-            <div className="mt-7 space-y-5 text-base leading-8 text-slate-600">
+            <div className="mt-7 space-y-5 text-base leading-8 text-slate-600 dark:text-slate-400">
               <p>
                 STACKGINEER Academy is a professional engineering education
                 initiative of STACKGINEER LTD. It focuses on developing
@@ -247,7 +268,7 @@ export default function AboutPage() {
             <div className="mt-9">
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#1262ad] transition hover:text-[#ed791c]"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#1262ad] transition hover:text-[#ed791c] dark:text-blue-400 dark:hover:text-orange-400"
               >
                 Discover our learning programmes
                 <ArrowRight className="h-4 w-4" />
@@ -300,16 +321,16 @@ export default function AboutPage() {
       </section>
 
       {/* VISION AND MISSION */}
-      <section className="bg-slate-50 px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="bg-slate-50 px-6 py-20 transition-colors duration-300 dark:bg-slate-900/50 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               Our Direction
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               What Drives Us
             </h2>
-            <p className="mt-5 text-base leading-7 text-slate-600">
+            <p className="mt-5 text-base leading-7 text-slate-600 dark:text-slate-400">
               Our vision and mission define the purpose behind our educational
               programmes and the capabilities we seek to develop.
             </p>
@@ -325,7 +346,7 @@ export default function AboutPage() {
                 Our Vision
               </p>
 
-              <h3 className="mt-5 text-lg leading-relaxed">
+              <h3 className="mt-5 text-lg leading-relaxed text-white">
                 {CONST_COMPANY.purpose.vision}
               </h3>
 
@@ -337,20 +358,20 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-11">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-[#1262ad]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 sm:p-11">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-[#1262ad] dark:bg-blue-950/60 dark:text-blue-400">
                 <Target className="h-7 w-7" />
               </div>
 
-              <p className="mt-8 text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+              <p className="mt-8 text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
                 Our Mission
               </p>
 
-              <h3 className="mt-5 text-lg leading-relaxed">
+              <h3 className="mt-5 text-lg leading-relaxed text-[#09234b] dark:text-white">
                 {CONST_COMPANY.purpose.mission}
               </h3>
 
-              <p className="mt-6 text-sm leading-7 text-slate-600">
+              <p className="mt-6 text-sm leading-7 text-slate-600 dark:text-slate-400">
                 We achieve this by delivering comprehensive learning programmes
                 that strengthen technical foundations, develop practical
                 engineering skills and prepare individuals to design, build and
@@ -362,18 +383,18 @@ export default function AboutPage() {
       </section>
 
       {/* DISCIPLINES */}
-      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               What We Teach
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               Four engineering disciplines. One commitment to excellence.
             </h2>
 
-            <p className="mt-5 text-base leading-8 text-slate-600">
+            <p className="mt-5 text-base leading-8 text-slate-600 dark:text-slate-400">
               Our educational focus encompasses four interconnected areas of
               modern technology engineering. Together, they provide a foundation
               for developing and operating contemporary digital systems and
@@ -388,22 +409,22 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.number}
-                  className="group rounded-xl border border-slate-200 p-7 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl sm:p-9"
+                  className="group rounded-xl border border-slate-200 p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl dark:border-slate-800 dark:hover:border-blue-900 dark:hover:shadow-black/20 sm:p-9"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-[#1262ad] transition group-hover:bg-[#1262ad] group-hover:text-white">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-[#1262ad] transition group-hover:bg-[#1262ad] group-hover:text-white dark:bg-blue-950/60 dark:text-blue-400 dark:group-hover:bg-blue-600 dark:group-hover:text-white">
                       <Icon className="h-7 w-7" />
                     </div>
-                    <span className="text-sm font-bold tracking-widest text-slate-300">
+                    <span className="text-sm font-bold tracking-widest text-slate-300 dark:text-slate-600">
                       {item.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-7 text-xl font-bold text-[#09234b]">
+                  <h3 className="mt-7 text-xl font-bold text-[#09234b] dark:text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                  <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
                 </div>
@@ -414,14 +435,14 @@ export default function AboutPage() {
       </section>
 
       {/* OUR APPROACH */}
-      <section className="bg-[#061a38] px-6 py-20 text-white sm:px-8 lg:px-12 lg:py-28">
+      <section className="bg-[#061a38] px-6 py-20 text-white transition-colors duration-300 dark:bg-[#041329] sm:px-8 lg:px-12 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-300">
               How We Approach Education
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Developing engineers through meaningful learning.
             </h2>
 
@@ -440,7 +461,7 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-white/10 bg-white/4 p-7 transition hover:bg-white/8"
+                  className="rounded-xl border border-white/10 bg-white/4 p-7 transition duration-300 hover:bg-white/8"
                 >
                   <Icon className="h-8 w-8 text-blue-300" />
 
@@ -459,18 +480,18 @@ export default function AboutPage() {
       </section>
 
       {/* WHO WE SERVE */}
-      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               Who We Serve
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               Engineering education for individuals and institutions.
             </h2>
 
-            <p className="mt-5 text-base leading-7 text-slate-600">
+            <p className="mt-5 text-base leading-7 text-slate-600 dark:text-slate-400">
               We support technical development at different stages of
               professional and institutional growth.
             </p>
@@ -483,15 +504,15 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-slate-200 p-7"
+                  className="rounded-xl border border-slate-200 p-7 transition-colors duration-300 dark:border-slate-800"
                 >
-                  <Icon className="h-8 w-8 text-[#1262ad]" />
+                  <Icon className="h-8 w-8 text-[#1262ad] dark:text-blue-400" />
 
-                  <h3 className="mt-6 text-lg font-bold text-[#09234b]">
+                  <h3 className="mt-6 text-lg font-bold text-[#09234b] dark:text-white">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-7 text-slate-600">
+                  <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
                 </div>
@@ -502,25 +523,25 @@ export default function AboutPage() {
       </section>
 
       {/* OUR COMMITMENT */}
-      <section className="bg-slate-50 px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="bg-slate-50 px-6 py-20 transition-colors duration-300 dark:bg-slate-900/50 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
               Our Commitment
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#09234b] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
               Building competence that goes beyond the classroom.
             </h2>
 
-            <p className="mt-6 text-base leading-8 text-slate-600">
+            <p className="mt-6 text-base leading-8 text-slate-600 dark:text-slate-400">
               Our commitment is to provide learning experiences that encourage
               technical depth, practical competence and professional growth. We
               want learners to develop the confidence and ability to approach
               engineering challenges independently and responsibly.
             </p>
 
-            <p className="mt-5 text-base leading-8 text-slate-600">
+            <p className="mt-5 text-base leading-8 text-slate-600 dark:text-slate-400">
               We continuously seek to strengthen the relevance of our programmes
               through evolving technologies, professional engineering practices
               and the changing needs of the technology industry.
@@ -531,10 +552,10 @@ export default function AboutPage() {
             {commitments.map((item) => (
               <div
                 key={item}
-                className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-5"
+                className="flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-5 transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900"
               >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1262ad]" />
-                <span className="text-sm font-medium leading-6 text-slate-700">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1262ad] dark:text-blue-400" />
+                <span className="text-sm font-medium leading-6 text-slate-700 dark:text-slate-300">
                   {item}
                 </span>
               </div>
@@ -544,9 +565,9 @@ export default function AboutPage() {
       </section>
 
       {/* PARENT ORGANISATION */}
-      <section className="px-6 py-20 sm:px-8 lg:px-12 lg:py-24">
+      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="overflow-hidden rounded-2xl border border-slate-200">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 transition-colors duration-300 dark:border-slate-800">
             <div className="grid lg:grid-cols-[1fr_1.2fr]">
               <div className="bg-[#09234b] p-8 text-white sm:p-11">
                 <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-blue-300">
@@ -557,7 +578,7 @@ export default function AboutPage() {
                   Our Parent Organisation
                 </p>
 
-                <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+                <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
                   STACKGINEER LTD
                 </h2>
 
@@ -576,34 +597,34 @@ export default function AboutPage() {
                 </Link>
               </div>
 
-              <div className="p-8 sm:p-11">
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad]">
+              <div className="bg-white p-8 transition-colors duration-300 dark:bg-slate-900 sm:p-11">
+                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
                   Education & Engineering
                 </p>
 
-                <h3 className="mt-5 text-2xl font-bold leading-tight text-[#09234b] sm:text-3xl">
+                <h3 className="mt-5 text-2xl font-bold leading-tight text-[#09234b] dark:text-white sm:text-3xl">
                   Advancing engineering through technology and education.
                 </h3>
 
-                <p className="mt-6 text-base leading-8 text-slate-600">
+                <p className="mt-6 text-base leading-8 text-slate-600 dark:text-slate-400">
                   STACKGINEER Academy is the professional engineering education
                   initiative of STACKGINEER LTD. It focuses specifically on
                   developing people and strengthening technical capabilities
                   through structured education and professional training.
                 </p>
 
-                <p className="mt-5 text-base leading-8 text-slate-600">
+                <p className="mt-5 text-base leading-8 text-slate-600 dark:text-slate-400">
                   This relationship connects professional engineering education
                   with the broader technology engineering environment, creating
                   a shared commitment to technical excellence, practical
                   knowledge and innovation.
                 </p>
 
-                <div className="mt-8 border-t border-slate-100 pt-6">
-                  <p className="text-sm font-semibold text-[#09234b]">
+                <div className="mt-8 border-t border-slate-100 pt-6 dark:border-slate-800">
+                  <p className="text-sm font-semibold text-[#09234b] dark:text-white">
                     STACKGINEER Academy
                   </p>
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     A Professional Engineering Education Initiative of
                     STACKGINEER LTD.
                   </p>
@@ -615,7 +636,7 @@ export default function AboutPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="px-6 pb-20 sm:px-8 lg:px-12 lg:pb-28">
+      <section className="px-6 pb-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:pb-28">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#061a38] px-7 py-16 sm:px-12 lg:px-16">
           <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full bg-[#1262ad]/20 blur-3xl" />
 

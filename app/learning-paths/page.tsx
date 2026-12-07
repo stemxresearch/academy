@@ -11,6 +11,7 @@ import {
   Layers3,
 } from "lucide-react";
 import { learningPaths } from "./_data/course-paths";
+import HeroSection from "@/components/Sections/AcademyHeroSection"
 
 export default function CoursesPage() {
   const [expanded, setExpanded] = useState<string[]>([]);
@@ -36,38 +37,40 @@ export default function CoursesPage() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <section className="border-b border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-slate-900/50">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
-          <div className="max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-600 dark:border-white/10 dark:bg-slate-900 dark:text-slate-300">
+      <HeroSection
+        image="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=2200&q=90"
+        imagePosition="center 25%"
+        variant="right"
+      >
+        <div className="max-w-3xl">
+          <div className="mb-8 inline-flex items-center gap-2 uppercase rounded-full border border-blue-200 bg-blue-50/90 px-4 py-2 text-xs font-semibold tracking-wide text-blue-700 shadow-sm backdrop-blur-md dark:border-blue-400/20 dark:bg-slate-900/70 dark:text-blue-300">
+            <GraduationCap className="h-4 w-4" />
+            Professional Training
+          </div>
+
+          <h1 className="text-4xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
+            Professional Learning Paths
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
+            Develop industry-relevant engineering capabilities through
+            structured learning paths designed around professional competencies,
+            practical application and production-ready skills.
+          </p>
+
+          <div className="mt-10 flex flex-wrap gap-6 text-sm text-slate-600 dark:text-slate-300">
+            <span className="inline-flex items-center gap-2">
+              <Layers3 className="h-4 w-4" />
+              {learningPaths.length} Learning Paths
+            </span>
+
+            <span className="inline-flex items-center gap-2">
               <GraduationCap className="h-4 w-4" />
-              Professional Training
-            </div>
-
-            <h1 className="text-4xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl lg:text-6xl">
-              Professional Learning Paths
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-400">
-              Develop industry-relevant engineering capabilities through
-              structured learning paths designed around professional
-              competencies, practical application and production-ready skills.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-6 text-sm text-slate-600 dark:text-slate-400">
-              <span className="inline-flex items-center gap-2">
-                <Layers3 className="h-4 w-4" />
-                {learningPaths.length} Learning Paths
-              </span>
-
-              <span className="inline-flex items-center gap-2">
-                <GraduationCap className="h-4 w-4" />
-                {totalCourseEntries} Course Entries Across Paths
-              </span>
-            </div>
+              {totalCourseEntries} Course Entries Across Paths
+            </span>
           </div>
         </div>
-      </section>
+      </HeroSection>
 
       <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
