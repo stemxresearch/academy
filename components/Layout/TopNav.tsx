@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight, SunIcon, MoonIcon } from "lucide-react";
+import { Menu, X, ArrowUpRight, SunIcon, MoonIcon, ExternalLinkIcon } from "lucide-react";
 
 import { navigationItems } from "@/data/navigation";
 import { CONST_COMPANY } from "@/config/company";
@@ -82,7 +82,7 @@ export default function TopNav() {
                 className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-blue-700 px-5 py-2.25 text-sm font-semibold text-white transition hover:bg-blue-800"
               >
                 Referral Partners
-                <ArrowUpRight size={16} className="shrink-0" />
+                <ExternalLinkIcon size={16} className="shrink-0" />
               </Link>
             </div>
 

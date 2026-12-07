@@ -203,7 +203,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="flex flex-col justify-between gap-4 py-4 text-sm text-slate-500 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 py-2 text-sm text-slate-500 sm:flex-row sm:items-center">
           <p>
             © {CONST_YEAR.current} {CONST_COMPANY.company.brandName} Academy.
             All rights reserved.

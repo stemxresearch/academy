@@ -20,6 +20,7 @@ import {
   CodeXml,
 } from "lucide-react";
 import { CONST_COMPANY } from "@/config/company";
+import { DelimitedText } from "@/components/ui/DelimitedText";
 
 const disciplines = [
   {
@@ -182,18 +183,18 @@ export default function AboutPage() {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#d96910]"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
               >
                 Explore Our Courses
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4.5 w-4.5" />
               </Link>
 
               <Link
                 href="/corporate"
-                className="inline-flex items-center justify-center gap-3 rounded-md border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-3 rounded-full border border-white/25 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Work With Us
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4.5 w-4.5" />
               </Link>
             </div>
           </div>
@@ -308,8 +309,8 @@ export default function AboutPage() {
 
                 <div className="mt-10 flex items-center gap-3 border-t border-white/15 pt-7">
                   <div className="h-1 w-10 rounded-full bg-[#ed791c]" />
-                  <span className="text-sm font-semibold text-white">
-                    Learn. Build. Innovate.
+                  <span className="flex text-sm font-semibold text-white tracking-wider">
+                    <DelimitedText items={["Learn", "Build", "Innovate."]} />
                   </span>
                 </div>
               </div>

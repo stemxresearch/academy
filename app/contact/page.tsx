@@ -161,10 +161,10 @@ export default function ContactPage() {
 
             <Link
               href="/corporate"
-              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#d96910]"
+              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
             >
               Institutional Training
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4.5 w-4.5" />
             </Link>
           </div>
         </div>
