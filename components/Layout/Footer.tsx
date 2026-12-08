@@ -102,7 +102,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 text-white border-t border-slate-800">
       <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:px-10">
-        <div className="grid gap-8 border-b border-slate-800 pb-8 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid gap-8 border-b border-slate-800 pb-0 md:pb-8 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           {/* Brand */}
           <div>
             <StackGineerLogo brand="Academy" />
@@ -125,7 +125,9 @@ export default function Footer() {
             return (
               <div
                 key={group.title}
-                className="border-b border-slate-800 pb-5 md:border-0 md:pb-0"
+                className={`md:border-0 md:pb-0 ${isOpen ? "pb-5" : "pb-0"} ${
+                  group.title !== "Company" ? "border-b border-slate-800" : ""
+                }`}
               >
                 {/* Mobile Accordion Header */}
                 <button
@@ -206,7 +208,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright */}
-        <div className="flex flex-col justify-between gap-4 py-2 text-sm text-slate-500 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 py-2 text-sm text-slate-500 sm:m-0 sm:flex-row sm:items-center">
           <p>
             © {CONST_YEAR.current} {CONST_COMPANY.company.brandName} Academy.
             All rights reserved.

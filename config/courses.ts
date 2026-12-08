@@ -114,3 +114,35 @@ export const CONST_ACADEMY = {
   },
   courses: COURSES_DICT,
 };
+
+
+export interface AcademyCourse {
+  slug: string;
+  title: string;
+  category: string;
+}
+
+export const courses: AcademyCourse[] = Object.entries(COURSES_DICT).flatMap(
+  ([, category]) =>
+    Object.entries(category.courses).map(([slug, title]) => ({
+      slug,
+      title,
+      category: category.name,
+    })),
+);
+
+export function getAllCourses(): AcademyCourse[] {
+  return courses;
+}
+
+export function getPublishedCourses(): AcademyCourse[] {
+  // COURSES_DICT contains the Academy course catalogue.
+  // Publication status can be added separately when needed.
+  return courses;
+}
+
+export function getCourseBySlug(
+  slug: string,
+): AcademyCourse | undefined {
+  return courses.find((course) => course.slug === slug);
+}
