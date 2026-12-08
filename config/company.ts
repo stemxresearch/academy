@@ -110,7 +110,7 @@ export const CONST_COMPANY = {
       data: "Data Engineering & Analytics",
       cloud: "Cloud Engineering",
     },
-    taglineAction: ["Learn", "Engineer", "Innovate"],
+    taglineAction: ["Learn", "Design", "Build", "Engineer"],
     metadataImage: `/images/general/metadata/${BRAND_NAME}.png`,
   },
 

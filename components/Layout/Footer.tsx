@@ -7,7 +7,8 @@ import { CONST_COMPANY } from "@/config/company";
 import { CONST_YEAR } from "@/config/general";
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import AcademyLogo from "./LogoFooter";
+import StackGineerLogo from "@/components/Layout/Logo"
+import { GradientDivider } from "../Includes/GradientDivider";
 
 const footerGroups = [
   {
@@ -104,7 +105,9 @@ export default function Footer() {
         <div className="grid gap-8 border-b border-slate-800 pb-8 md:grid-cols-2 md:gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           {/* Brand */}
           <div>
-            <AcademyLogo />
+            <StackGineerLogo brand="Academy" />
+
+            <GradientDivider className="my-3" />
 
             <p className="mt-6 max-w-sm text-sm leading-7 text-slate-400">
               {CONST_COMPANY.descriptionFooter}

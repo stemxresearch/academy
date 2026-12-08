@@ -8,7 +8,8 @@ import { Menu, X, ArrowUpRight, SunIcon, MoonIcon, ExternalLinkIcon } from "luci
 import { navigationItems } from "@/data/navigation";
 import { CONST_COMPANY } from "@/config/company";
 import { useTheme } from "@/context/ThemeContext";
-import StackGineerLogo from "./LogoHeader";
+import StackGineerLogo from "./Logo";
+import { DelimitedText } from "@/utils/DelimitedText";
 
 export default function TopNav() {
   const { theme, toggleTheme } = useTheme();
@@ -19,7 +20,17 @@ export default function TopNav() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md transition-colors duration-300 dark:border-slate-800 dark:bg-slate-950/95">
         <div className="mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-10">
           {/* Brand */}
-          <StackGineerLogo />
+          <Link href="/" className="flex items-center space-x-2 group">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
+              <img
+                src={"/images/logo/logo-light.png"}
+                alt={`${CONST_COMPANY.company.brandName}Logo`}
+              />
+            </div>
+            <span className="hidden sm:inline text-gray-900 dark:text-white transition-colors duration-300">
+              <StackGineerLogo brand="Academy" />
+            </span>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-6 whitespace-nowrap md:flex">
@@ -62,6 +73,7 @@ export default function TopNav() {
             <div className="mt-0.5 hidden items-center gap-5 md:flex">
               <Link
                 href={`${CONST_COMPANY.website.domainHTTPS}/referral`}
+                target="_blank"
                 className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-blue-700 px-5 py-2.25 text-sm font-semibold text-white transition hover:bg-blue-800"
               >
                 Referral Partners

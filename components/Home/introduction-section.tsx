@@ -19,7 +19,7 @@ export default function IntroductionSection() {
 
         <div className="max-w-2xl">
           <p className="text-base leading-7 text-slate-600 dark:text-slate-400">
-            {CONST_COMPANY.company.brandName} Academy provides professional
+            <span className="font-semibold">{CONST_COMPANY.company.brandName} Academy</span> provides professional
             software engineering education focused on modern software
             development, engineering practices, and production-ready application
             development.
