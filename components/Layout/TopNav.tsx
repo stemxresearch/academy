@@ -8,6 +8,7 @@ import { Menu, X, ArrowUpRight, SunIcon, MoonIcon, ExternalLinkIcon } from "luci
 import { navigationItems } from "@/data/navigation";
 import { CONST_COMPANY } from "@/config/company";
 import { useTheme } from "@/context/ThemeContext";
+import StackGineerLogo from "./LogoHeader";
 
 export default function TopNav() {
   const { theme, toggleTheme } = useTheme();
@@ -18,25 +19,7 @@ export default function TopNav() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md transition-colors duration-300 dark:border-slate-800 dark:bg-slate-950/95">
         <div className="mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-10">
           {/* Brand */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 font-mono text-white">
-              SA
-            </div>
-
-            <div>
-              <div className="text-xl font-semibold tracking-tight">
-                <span className="text-orange-600">
-                  {CONST_COMPANY.company.brandName.split("G")[0]}
-                </span>
-                <span className="text-sky-600">
-                  G{CONST_COMPANY.company.brandName.split("G")[1]}
-                </span>
-              </div>
-              <div className="-mt-1 text-end text-sm font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
-                Academy
-              </div>
-            </div>
-          </Link>
+          <StackGineerLogo />
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-6 whitespace-nowrap md:flex">

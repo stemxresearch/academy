@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { CONST_COMPANY } from "@/config/company";
 
@@ -14,13 +13,11 @@ export default function AcademyLogo() {
 
       <div>
         <div className="text-xl font-semibold tracking-tight">
-          <span className="text-orange-600">{firstPart}</span>
-          <span className="text-sky-600">
-            G{remainingParts.join("G")}
-          </span>
+          <span className="text-sky-600">{firstPart}</span>
+          <span className="text-orange-600">G{remainingParts.join("G")}</span>
         </div>
 
-        <div className="text-end text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
+        <div className="text-end -mt-1 text-sm font-semibold uppercase tracking-[0.2em] text-slate-400">
           Academy
         </div>
       </div>

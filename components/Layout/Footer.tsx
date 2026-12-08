@@ -7,7 +7,7 @@ import { CONST_COMPANY } from "@/config/company";
 import { CONST_YEAR } from "@/config/general";
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import AcademyLogo from "./Logo";
+import AcademyLogo from "./LogoFooter";
 
 const footerGroups = [
   {
