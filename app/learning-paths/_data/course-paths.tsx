@@ -1,3 +1,4 @@
+
 import type { ReactNode } from "react";
 
 export interface ProgrammeDetails {
@@ -20,9 +21,7 @@ export interface Trainer {
 
 export interface CompanyLogo {
   name: string;
-  initials: string;
-  background: string;
-  foreground: string;
+  image: string;
 }
 
 export interface LearningPath {
@@ -32,6 +31,7 @@ export interface LearningPath {
   category: string;
   caption?: string;
   description: string;
+  prerequisites: string[];
   courses: string[];
   capstone?: string;
   outcome: string;
@@ -45,53 +45,94 @@ type SectionType = "heroImage" | "details" | "trainers" | "companies";
 
 const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
   {
-    slug: "python-programming-for-scientific-and-data-applications",
+    slug: "software-development-tools",
     number: "01",
-    title: "Python Programming for Scientific and Data Applications",
+    title: "Software Development Tools",
+    category: "Professional Learning Path",
+    description:
+      "Develop essential professional software development skills and learn to configure, operate and manage the tools and environments used throughout the software development lifecycle, including Linux, command-line interfaces, shell scripting, version control, development environments and UI/UX design tools.",
+    prerequisites: [
+      "Computer Fundamentals and Digital Literacy",
+      "Willingness to Learn and Improve",
+      "Teamwork and Collaborative Working Skills",
+      "Problem-Solving and Critical Thinking Skills",
+      "Communication and Interpersonal Skills",
+      "Self-Discipline and Independent Learning Skills",
+    ],
+    courses: [
+      "Linux System Administration for Production Engineering",
+      "Command-Line Engineering for Professional Software Development",
+      "Shell Scripting and Automation with Bash",
+      "Git and GitHub for Professional Software Development",
+      "Engineering a Reproducible Development Environment",
+    ],
+    capstone:
+      "Set up and configure a professional software development environment; manage source code using Git and GitHub; automate development tasks with Bash; and create application interface designs and interactive prototypes using Figma.",
+    outcome:
+      "Equip learners to work confidently in Linux environments; navigate and manage systems through command-line interfaces; automate development workflows using shell scripting; manage source code and collaborate effectively using Git and GitHub; configure reproducible development environments; and design user interfaces and application prototypes using Figma.",
+  },
+  {
+    slug: "python-programming-and-data-analytics",
+    number: "01",
+    title: "Python Programming & Data Analytics",
     category: "Professional Learning Path",
     caption:
       "Build professional Python programming, scientific computing and data analysis capabilities.",
     description:
-      "Develop professional Python programming skills and apply them to numerical and scientific computing, data management, exploratory data analysis, data visualization and automated reporting.",
+      "Develop professional Python programming skills and apply them to numerical and scientific computing, data management, exploratory data analytics, data visualization and automated reporting.",
+    prerequisites: [
+      "Computer Fundamentals and Digital Literacy",
+      "Basic Mathematics and Algebra",
+    ],
     courses: [
       "Python Programming: Writing Clean, Efficient and Maintainable Code",
       "Array Computing and Linear Algebra with NumPy",
       "Data Preparation and Preparation with Pandas",
       "Applied Statistical Analysis and Predictive Modelling",
-      "Data Visualization with Python, Matplotlib and Seaborn",
+      "Data Visualization with Python and Matplotlib",
+      "Data Visualization with Python and Seaborn",
+      "Automated Reporting and Reproducible Analytical Publications with Python and Quarto",
     ],
     outcome:
       "Equip learners to write clean, efficient and maintainable Python code; develop applications for scientific and numerical computing; manage, process and analyze datasets; conduct exploratory data analysis; create meaningful data visualizations; and automate analytical processes and reporting.",
   },
   {
-    slug: "r-programming-for-statistical-computing-and-data-analysis",
+    slug: "r-programming-and-data-analytics",
     number: "02",
-    title: "R Programming for Statistical Computing and Data Analysis",
+    title: "R Programming & Data Analytics",
     category: "Professional Learning Path",
     caption:
       "Build professional R programming, statistical computing and data analysis capabilities.",
     description:
-      "Develop professional R programming skills and apply them to numerical and statistical computing, scientific research, data management, exploratory data analysis, data visualization and automated reporting.",
+      "Develop professional R programming skills and apply them to statistical computing, data management, exploratory data analytics, statistical modelling, data visualization and reproducible research reporting.",
+    prerequisites: [
+      "Computer Fundamentals and Digital Literacy",
+      "Basic Mathematics and Algebra",
+    ],
     courses: [
       "R Programming: Writing Clean, Efficient and Maintainable Code",
-      "Array Computing and Linear Algebra with R",
-      "Data Preparation and Management with Tidyverse",
-      "Applied Statistical Analysis and Predictive Modelling",
-      "Data Visualization with R, ggplot2 and the Grammar of Graphics",
+      "Data Manipulation and Transformation with Tidyverse",
+      "Exploratory Data Analysis and Statistical Computing with R",
+      "Applied Statistical Analysis and Predictive Modelling with R",
+      "Data Visualization with R and ggplot2",
+      "Automated Reporting and Reproducible Analytical Publications with R and Quarto",
     ],
     outcome:
-      "Equip learners to write clean, efficient and maintainable R code; develop applications for numerical, statistical and scientific computing; manage, transform and analyze datasets; conduct exploratory data analysis; create meaningful and publication-quality data visualizations; and automate analytical workflows and reporting.",
+      "Equip learners to write clean, efficient and maintainable R code; perform statistical and scientific computing; manage, transform and analyse datasets; conduct exploratory data analysis; apply statistical analysis and predictive modelling techniques; create meaningful data visualisations; and produce reproducible analytical reports and automated research publications.",
   },
   {
-    slug: "professional-business-intelligence-engineering-with-microsoft-power-bi",
+    slug: "business-intelligence-and-dashboard-engineering",
     number: "09",
-    title:
-      "Professional Business Intelligence Engineering with Microsoft Power BI",
+    title: "Business Intelligence & Dashboard Engineering",
     category: "Professional Learning Path",
     caption:
       "Develop professional business intelligence, data modelling, analytics and enterprise reporting capabilities using Microsoft Power BI.",
     description:
       "Develop comprehensive business intelligence engineering skills using the Microsoft data and analytics ecosystem. Learn to prepare, transform, model, analyse and visualise business data; develop interactive Power BI reports and dashboards; integrate relational databases; and deploy automated enterprise business intelligence solutions.",
+    prerequisites: [
+      "Computer Fundamentals and Digital Literacy",
+      "Basic Mathematics and Statistics",
+    ],
     courses: [
       "Microsoft Excel and Spreadsheet Analytics",
       "Data Preparation and Transformation with Power Query",
@@ -99,7 +140,6 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
       "Power BI Development and Reporting",
       "Data Analysis Expressions (DAX) for Data Modelling and Analytics",
       "Advanced Reporting and Enterprise Deployment",
-      "SQL and Database Integration for Business Intelligence",
       "Enterprise Business Intelligence Automation and Integration",
     ],
     capstone:
@@ -108,20 +148,43 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
       "Equip learners to develop complete business intelligence solutions; prepare and transform data using Power Query; design analytical data models using Power Pivot; develop interactive reports and dashboards using Power BI; implement advanced analytical calculations using DAX; integrate relational databases; and deploy, automate and maintain enterprise reporting solutions.",
   },
   {
+    slug: "modern-web-development",
+    number: "02",
+    title: "Modern Web Development",
+    category: "Professional Learning Path",
+    description:
+      "Develop professional modern web development skills and apply them to designing, building and styling responsive, accessible and interactive web experiences using HTML5, CSS3, Tailwind CSS, JavaScript and TypeScript.",
+    prerequisites: [
+      "Linux System Administration for Production Engineering",
+      "Command-Line Engineering for Professional Software Development",
+      "Git and GitHub for Professional Software Development",
+      "Engineering a Reproducible Development Environment",
+    ],
+    courses: [
+      "HTML5 and CSS3 for Modern Web Development",
+      "Tailwind CSS for Modern Web Development",
+      "JavaScript Programming for Modern Web Development",
+      "Building Type-Safe Applications with TypeScript",
+    ],
+    capstone:
+      "Design and develop a production-quality, responsive and accessible multi-page website using HTML5, CSS3, Tailwind CSS, JavaScript and TypeScript, incorporating modern UI/UX principles, interactive functionality, version control and professional development practices.",
+    outcome:
+      "Equip learners to design and develop modern, responsive and accessible web interfaces; structure web content using semantic HTML5; implement professional layouts and styling with CSS3 and Tailwind CSS; develop interactive browser-based applications using JavaScript; write maintainable and type-safe code using TypeScript; and apply professional software development workflows using Git and GitHub.",
+  },
+  {
     slug: "frontend-engineering",
     number: "02",
     title: "Frontend Engineering",
     category: "Professional Learning Path",
     description:
       "Develop professional frontend engineering skills and apply them to designing, building and maintaining modern, responsive and type-safe web applications using contemporary frontend technologies.",
-    courses: [
-      "Git and GitHub for Professional Software Development",
-      "Engineering Reproducible Development Environments",
+    prerequisites: [
       "HTML5 and CSS3 for Modern Web Development",
       "Tailwind CSS for Modern Web Development",
       "JavaScript Programming for Modern Web Development",
       "Building Type-Safe Applications with TypeScript",
-      "UI/UX Design and Prototyping with Figma",
+    ],
+    courses: [
       "Engineering Frontend Applications with React",
       "Frontend Application Engineering with Next.js",
     ],
@@ -137,6 +200,11 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
     category: "Professional Learning Path",
     description:
       "Develop professional backend engineering skills and apply them to server-side application development, database integration, API engineering and scalable backend architecture using Python and FastAPI.",
+    prerequisites: [
+      "Python Programming Fundamentals",
+      "Basic Database Concepts",
+      "Basic Networking Concepts",
+    ],
     courses: [
       "Linux System Administration for Production Engineering",
       "Command-Line Engineering for Professional Software Development",
@@ -158,6 +226,11 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
     category: "Professional Learning Path",
     description:
       "Develop comprehensive full-stack engineering skills and apply them to designing, building, integrating and deploying complete, production-ready software products using Python, FastAPI and Next.js.",
+    prerequisites: [
+      "Modern Web Development",
+      "Python Programming Fundamentals",
+      "Basic Database Concepts",
+    ],
     courses: [
       "Command-Line Engineering for Professional Software Development",
       "Git and GitHub for Professional Software Development",
@@ -187,6 +260,12 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
     category: "Professional Learning Path",
     description:
       "Develop professional cloud, DevOps and infrastructure engineering skills and apply them to provisioning, deploying, securing, monitoring and operating production-grade software infrastructure.",
+    prerequisites: [
+      "Linux System Administration Fundamentals",
+      "Command-Line and Shell Scripting Fundamentals",
+      "Git and Version Control Fundamentals",
+      "Computer Networking Fundamentals",
+    ],
     courses: [
       "Linux System Administration for Production Engineering",
       "Command-Line Engineering for Professional Software Development",
@@ -207,12 +286,18 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
       "Equip learners to administer Linux-based systems; automate infrastructure operations; containerize and orchestrate applications; provision cloud infrastructure using AWS and Terraform; implement secure CI/CD pipelines; establish monitoring and observability systems; and maintain reliable, scalable production environments.",
   },
   {
-    slug: "product-platform-engineering",
+    slug: "product-and-platform-engineering",
     number: "06",
     title: "Product & Platform Engineering",
     category: "Professional Learning Path",
     description:
       "Develop advanced product and platform engineering skills and apply them to translating product requirements into scalable enterprise applications, multi-tenant SaaS platforms and developer-oriented software solutions.",
+    prerequisites: [
+      "Frontend Engineering",
+      "Backend Engineering",
+      "Relational Database Fundamentals",
+      "Git and Version Control Fundamentals",
+    ],
     courses: [
       "Git and GitHub for Professional Software Development",
       "Engineering Reproducible Development Environments",
@@ -243,6 +328,11 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
     category: "Professional Learning Path",
     description:
       "Develop professional cross-platform mobile engineering skills and apply them to designing, building, testing and deploying production-ready mobile applications for Android and iOS using Dart and Flutter.",
+    prerequisites: [
+      "Programming Fundamentals",
+      "Object-Oriented Programming Fundamentals",
+      "Git and Version Control Fundamentals",
+    ],
     courses: [
       "Git and GitHub for Professional Software Development",
       "Engineering Reproducible Development Environments",
@@ -255,25 +345,30 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
       "Equip learners to write professional Dart code; engineer cross-platform mobile applications using Flutter; develop responsive and interactive mobile interfaces; integrate APIs and backend services; manage application state; implement mobile application testing; and prepare applications for production deployment on Android and iOS.",
   },
   {
-    slug: "software-libraries-sdks-developer-tools",
+    slug: "software-libraries-and-sdks",
     number: "08",
-    title: "Software Libraries, SDKs & Developer Tools Engineering",
+    title: "Software Libraries & SDKs",
     category: "Professional Learning Path",
     description:
-      "Develop advanced software engineering skills and apply them to designing, building, testing, documenting, packaging and maintaining reusable software libraries, developer-facing APIs, SDKs and software development tools.",
+      "Develop advanced software engineering skills and apply them to designing, building, testing, documenting, packaging and maintaining reusable software libraries and developer-facing APIs and SDKs using Python.",
+    prerequisites: [
+      "Python Programming Fundamentals",
+      "Object-Oriented Programming Fundamentals",
+      "Git and Version Control Fundamentals",
+      "Command-Line Fundamentals",
+    ],
     courses: [
       "Command-Line Engineering for Professional Software Development",
       "Git and GitHub for Professional Software Development",
-      "Engineering Reproducible Development Environments",
+      "Engineering a Reproducible Development Environment",
       "Python Programming for Software Engineering",
-      "Professional SQL Programming with PostgreSQL",
       "Python Package Engineering: Build, Publish and Maintain Libraries",
       "Python SDK Engineering: Designing Developer-Facing APIs",
     ],
     capstone:
-      "Engineer, test, document, package and publish a reusable Python SDK with a developer-friendly API.",
+      "Design, engineer, test, document, package and publish a production-ready Python SDK with a developer-friendly API, comprehensive documentation and automated test suite.",
     outcome:
-      "Equip learners to design reusable software components; engineer maintainable Python packages; develop developer-friendly APIs and SDKs; implement software testing and quality assurance; manage package dependencies and versioning; produce technical documentation; and publish and maintain professional software libraries.",
+      "Equip learners to design reusable software components; engineer maintainable Python packages; develop developer-friendly APIs and SDKs; implement comprehensive software testing and quality assurance; manage package dependencies and versioning; produce professional technical documentation; and publish, distribute and maintain reusable software libraries.",
   },
 ];
 
@@ -323,39 +418,31 @@ const trainerProfiles: Omit<Trainer, "courses">[] = [
 const companyLogos: CompanyLogo[] = [
   {
     name: "Microsoft",
-    initials: "Microsoft",
-    background: "#F3F4F6",
-    foreground: "#5E5E5E",
+    image: "/images/logos/icons-toptal.png",
   },
   {
-    name: "Google",
-    initials: "Google",
-    background: "#F3F4F6",
-    foreground: "#4285F4",
+    name: "Safaricom",
+    image: "/images/logos/safaricom.png",
   },
   {
-    name: "Amazon",
-    initials: "amazon",
-    background: "#F3F4F6",
-    foreground: "#232F3E",
+    name: "Safaricom",
+    image: "/images/logos/safaricom.png",
   },
   {
-    name: "IBM",
-    initials: "IBM",
-    background: "#F3F4F6",
-    foreground: "#1261A0",
+    name: "Safaricom",
+    image: "/images/logos/safaricom.png",
   },
   {
-    name: "Oracle",
-    initials: "ORACLE",
-    background: "#F3F4F6",
-    foreground: "#C74634",
+    name: "Safaricom",
+    image: "/images/logos/safaricom.png",
+  },
+  {
+    name: "Jubilee",
+    image: "/images/logos/jubilee.png",
   },
   {
     name: "NVIDIA",
-    initials: "NVIDIA",
-    background: "#F3F4F6",
-    foreground: "#76B900",
+    image: "/images/logos/dalberg-data-insights.png",
   },
 ];
 
@@ -391,7 +478,6 @@ const demonstrationDurations = [
   "8 weeks",
   "12 weeks",
 ];
-
 
 const demonstrationStartData = [
   "96 hours",

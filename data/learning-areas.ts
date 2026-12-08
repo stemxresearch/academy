@@ -22,12 +22,12 @@ export const learningAreas = [
   },
   {
     number: "02",
-    title: "Programming Languages",
+    title: "Python Programming & Data Analytics",
     description:
       "Develop strong programming foundations through practical, structured engineering instruction.",
     icon: Code2,
     courses: "Python, SQL",
-    href: "/learning-paths/programming-languages",
+    href: "/learning-paths/python-programming-and-data-analytics",
   },
   {
     number: "03",
@@ -36,7 +36,7 @@ export const learningAreas = [
       "Build the foundations of modern web interfaces using industry-standard web technologies.",
     icon: Monitor,
     courses: "HTML, CSS, Tailwind, JavaScript, TypeScript",
-    href: "/learning-paths/modern-web-development-foundations",
+    href: "/learning-paths/modern-web-development",
   },
   {
     number: "04",
@@ -53,7 +53,7 @@ export const learningAreas = [
     description:
       "Design secure, reliable and high-performance backend services and API platforms.",
     icon: Server,
-    courses: "FastAPI, Django, Node.js",
+    courses: "SQL, PostgreSQL, FastAPI",
     href: "/learning-paths/backend-engineering",
   },
   {
@@ -63,16 +63,16 @@ export const learningAreas = [
       "Build, automate, deploy and operate production-grade software infrastructure.",
     icon: Cloud,
     courses: "Docker, Kubernetes, AWS, Terraform",
-    href: "/learning-paths/cloud-devops-and-infrastructure",
+    href: "/learning-paths/cloud-devops-and-infrastructure-engineering",
   },
   {
     number: "07",
-    title: "Full-Stack Engineering",
+    title: "Product & Platform Engineering",
     description:
       "Bring frontend, backend, databases and infrastructure together to engineer complete software products.",
     icon: Network,
     courses: "FastAPI, Next.js, PostgreSQL, AWS",
-    href: "/learning-paths/fullstack-engineering",
+    href: "/learning-paths/product-and-platform-engineering",
   },
   {
     number: "08",
@@ -87,9 +87,9 @@ export const learningAreas = [
     number: "09",
     title: "Software Libraries & SDKs",
     description:
-      "Engineer reusable software libraries, developer tools and production-ready SDKs.",
+      "Engineer reusable Python software libraries, and production-ready SDKs.",
     icon: Database,
-    courses: "Python Packages, Python SDKs",
+    courses: "Python",
     href: "/learning-paths/software-libraries-and-sdks",
   },
 ];

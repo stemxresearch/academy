@@ -220,10 +220,10 @@ export default function CorporatePage() {
 
             {/* Hero description */}
             <p className="mt-7 max-w-3xl text-base leading-8 text-slate-700 dark:text-slate-300 sm:text-lg">
-              STACKGINEER Academy partners with corporations, universities,
-              government institutions and development organisations to deliver
-              practical, structured and industry-oriented professional
-              engineering education and technical capacity development.
+              Develop the technical capabilities your organisation needs to
+              design, build, deploy and manage modern technology solutions.
+              Practical, instructor-led training across software, cloud, data
+              and artificial intelligence engineering.
             </p>
 
             {/* Hero actions */}
@@ -598,7 +598,7 @@ export default function CorporatePage() {
 
             <Link
               href="/contact?type=institutional-partnership"
-              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#d96910]"
+              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
             >
               Make an Enquiry
               <ArrowRight className="h-4 w-4" />

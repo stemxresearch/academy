@@ -177,7 +177,7 @@ export default function CoursesPage() {
 
                       <Link
                         href={`/learning-paths/${path.slug}`}
-                        className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-sky-600 transition-colors hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-full text-sm font-semibold text-sky-600 transition-colors hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300"
                       >
                         Explore Learning Path
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -260,7 +260,7 @@ export default function CoursesPage() {
 
                         <Link
                           href={`/learning-paths/${path.slug}`}
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-blue-700 dark:hover:bg-blue-600"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-blue-700 dark:hover:bg-blue-600"
                         >
                           Explore Learning Path
                           <ArrowRight className="h-4 w-4" />
