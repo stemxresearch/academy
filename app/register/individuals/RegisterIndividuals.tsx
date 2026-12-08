@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -6,6 +5,7 @@ import { ArrowRight, CheckCircle2, GraduationCap } from "lucide-react";
 
 import { courseData } from "../_data/organizations";
 import { getPublishedCourses } from "@/config/courses";
+import { SECTION_STYLES } from "@/utils/CSS";
 
 const initialForm = {
   fullName: "",
@@ -124,9 +124,9 @@ export function RegisterIndividuals() {
             </h2>
 
             <p className="mb-10 leading-relaxed text-slate-300">
-              Take the next step in your software engineering journey.
-              Register for a structured learning path or choose an individual
-              course based on your professional development goals.
+              Take the next step in your software engineering journey. Register
+              for a structured learning path or choose an individual course
+              based on your professional development goals.
             </p>
 
             <div className="space-y-6">
@@ -136,9 +136,7 @@ export function RegisterIndividuals() {
                   size={20}
                 />
                 <div>
-                  <h3 className="font-semibold">
-                    Structured Learning Paths
-                  </h3>
+                  <h3 className="font-semibold">Structured Learning Paths</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-400">
                     Follow a progressive curriculum designed to develop
                     practical, professional engineering capabilities.
@@ -176,8 +174,8 @@ export function RegisterIndividuals() {
 
             <div className="mt-12 border-t border-slate-700 pt-6">
               <p className="text-sm leading-relaxed text-slate-400">
-                Complete the registration form and our team will contact you
-                to discuss your learning requirements.
+                Complete the registration form and our team will contact you to
+                discuss your learning requirements.
               </p>
             </div>
           </div>
@@ -186,10 +184,7 @@ export function RegisterIndividuals() {
         {/* Registration Form */}
         <div className="lg:col-span-7">
           <div className="mb-8">
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
-              Start Learning
-            </p>
-
+            
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
               Register for Training
             </h2>
@@ -202,10 +197,7 @@ export function RegisterIndividuals() {
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Personal Information */}
             <div>
-              <h3 className="mb-5 border-b border-slate-200 pb-3 text-lg font-bold text-slate-900 dark:border-slate-800 dark:text-white">
-                Personal Information
-              </h3>
-
+              <h3 className={SECTION_STYLES}>Personal Information</h3>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="fullName" className={labelClass}>
@@ -216,9 +208,7 @@ export function RegisterIndividuals() {
                     type="text"
                     required
                     value={form.fullName}
-                    onChange={(e) =>
-                      updateField("fullName", e.target.value)
-                    }
+                    onChange={(e) => updateField("fullName", e.target.value)}
                     placeholder="Enter your full name"
                     className={inputClass}
                   />
@@ -275,9 +265,7 @@ export function RegisterIndividuals() {
 
             {/* Learning Requirements */}
             <div>
-              <h3 className="mb-5 border-b border-slate-200 pb-3 text-lg font-bold text-slate-900 dark:border-slate-800 dark:text-white">
-                Learning Requirements
-              </h3>
+              <h3 className={SECTION_STYLES}>Learning Requirements</h3>
 
               {/* Selection Type */}
               <div className="mb-5">
@@ -288,9 +276,7 @@ export function RegisterIndividuals() {
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
-                    onClick={() =>
-                      handleSelectionChange("learningPath")
-                    }
+                    onClick={() => handleSelectionChange("learningPath")}
                     aria-pressed={selectionType === "learningPath"}
                     className={`rounded-lg border px-4 py-1 text-sm font-semibold transition ${
                       selectionType === "learningPath"
@@ -306,9 +292,7 @@ export function RegisterIndividuals() {
 
                   <button
                     type="button"
-                    onClick={() =>
-                      handleSelectionChange("singleCourse")
-                    }
+                    onClick={() => handleSelectionChange("singleCourse")}
                     aria-pressed={selectionType === "singleCourse"}
                     className={`rounded-lg border px-4 py-1 text-sm font-semibold transition ${
                       selectionType === "singleCourse"
@@ -336,9 +320,7 @@ export function RegisterIndividuals() {
                   id="courseName"
                   required
                   value={form.courseName}
-                  onChange={(e) =>
-                    updateField("courseName", e.target.value)
-                  }
+                  onChange={(e) => updateField("courseName", e.target.value)}
                   className={inputClass}
                 >
                   <option value="">
@@ -359,9 +341,7 @@ export function RegisterIndividuals() {
                         </option>
                       ))}
 
-                  <option value="Other / Not sure">
-                    Other / Not sure
-                  </option>
+                  <option value="Other / Not sure">Other / Not sure</option>
                 </select>
 
                 <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
@@ -381,9 +361,7 @@ export function RegisterIndividuals() {
                     id="experience"
                     required
                     value={form.experience}
-                    onChange={(e) =>
-                      updateField("experience", e.target.value)
-                    }
+                    onChange={(e) => updateField("experience", e.target.value)}
                     className={inputClass}
                   >
                     <option value="">Select experience level</option>
@@ -416,9 +394,7 @@ export function RegisterIndividuals() {
 
             {/* Learning Preferences */}
             <div>
-              <h3 className="mb-5 border-b border-slate-200 pb-3 text-lg font-bold text-slate-900 dark:border-slate-800 dark:text-white">
-                Learning Preferences
-              </h3>
+              <h3 className={SECTION_STYLES}>Learning Preferences</h3>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -430,9 +406,7 @@ export function RegisterIndividuals() {
                     id="delivery"
                     required
                     value={form.delivery}
-                    onChange={(e) =>
-                      updateField("delivery", e.target.value)
-                    }
+                    onChange={(e) => updateField("delivery", e.target.value)}
                     className={inputClass}
                   >
                     <option value="">Select delivery mode</option>
@@ -453,9 +427,7 @@ export function RegisterIndividuals() {
                     id="schedule"
                     required
                     value={form.schedule}
-                    onChange={(e) =>
-                      updateField("schedule", e.target.value)
-                    }
+                    onChange={(e) => updateField("schedule", e.target.value)}
                     className={inputClass}
                   >
                     <option value="">Select preferred schedule</option>
@@ -471,9 +443,7 @@ export function RegisterIndividuals() {
 
             {/* Learning Objectives */}
             <div>
-              <h3 className="mb-5 border-b border-slate-200 pb-3 text-lg font-bold text-slate-900 dark:border-slate-800 dark:text-white">
-                Learning Objectives
-              </h3>
+              <h3 className={SECTION_STYLES}>Learning Objectives</h3>
 
               <div>
                 <label htmlFor="goals" className={labelClass}>
@@ -482,7 +452,7 @@ export function RegisterIndividuals() {
 
                 <textarea
                   id="goals"
-                  rows={5}
+                  rows={7}
                   value={form.goals}
                   onChange={(e) => updateField("goals", e.target.value)}
                   placeholder="Briefly describe your learning objectives, career goals or specific skills you would like to develop..."
@@ -513,9 +483,9 @@ export function RegisterIndividuals() {
               </button>
 
               <p className="mt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                By submitting this form, you are expressing interest in
-                training with STACKGINEER Academy. Our team will contact you
-                to discuss the next steps.
+                By submitting this form, you are expressing interest in training
+                with STACKGINEER Academy. Our team will contact you to discuss
+                the next steps.
               </p>
             </div>
           </form>

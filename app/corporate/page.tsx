@@ -598,7 +598,7 @@ export default function CorporatePage() {
 
             <Link
               href="/contact?type=institutional-partnership"
-              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
+              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
             >
               Make an Enquiry
               <ArrowRight className="h-4 w-4" />

@@ -7,6 +7,7 @@ import { CurriculumFilters } from "./ui/CurriculumFilters";
 import { EmptyState } from "./ui/EmptyState";
 import { HeroSection } from "./ui/HeroSection";
 import { ArrowDivider } from "./ui/ArrowDivider";
+import { numberToWords } from "@/utils/numberToWords";
 
 export default function ProfessionalTechnologyCurriculum() {
   const filters = useCurriculumFilters();
@@ -31,11 +32,11 @@ export default function ProfessionalTechnologyCurriculum() {
         {/* ================================================ */}
         <div className="mb-6">
           <h2 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-2xl">
-            Professional Technology Curriculum
+            Professional Engineering Education
           </h2>
 
           <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            Nine professional pathways covering the technology ecosystem.
+            {numberToWords(filters.filteredCategories.length)} professional pathways covering the technology ecosystem.
           </p>
 
           <p className="mt-3 text-sm font-semibold text-sky-600 dark:text-sky-400">

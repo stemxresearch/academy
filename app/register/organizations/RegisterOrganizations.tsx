@@ -3,6 +3,7 @@
 import { ArrowRight, Building2Icon, CheckCircle2Icon } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { courseData } from "../_data/organizations";
+import { SECTION_STYLES } from "@/utils/CSS";
 
 export function RegisterOrganizations() {
   const [form, setForm] = useState({
@@ -148,14 +149,13 @@ export function RegisterOrganizations() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-8">
+            {/* Organisation & Contact */}
             <div>
-              <h4 className="mb-4 text-sm font-bold uppercase tracking-[0.15em] text-blue-600 dark:text-blue-400">
-                Organisation & contact
-              </h4>
+              <h3 className={SECTION_STYLES}>Organisation & Contact</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="sm:col-span-1">
+                <div>
                   <label
                     htmlFor="organisation"
                     className="mb-2 block text-sm font-semibold"
@@ -209,7 +209,7 @@ export function RegisterOrganizations() {
                   />
                 </div>
 
-                <div className="sm:col-span-1">
+                <div>
                   <label
                     htmlFor="phone"
                     className="mb-2 block text-sm font-semibold"
@@ -228,13 +228,12 @@ export function RegisterOrganizations() {
               </div>
             </div>
 
-            <div className="border-t border-gray-100 pt-6 dark:border-white/10">
-              <h4 className="mb-4 text-sm font-bold uppercase tracking-[0.15em] text-blue-600 dark:text-blue-400">
-                Training requirements
-              </h4>
+            {/* Training Requirements */}
+            <div>
+              <h3 className={SECTION_STYLES}>Training Requirements</h3>
 
               <div className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="courseName"
@@ -277,7 +276,7 @@ export function RegisterOrganizations() {
                       onChange={(e) =>
                         updateField("technologies", e.target.value)
                       }
-                      placeholder="e.g. Python, R, SQL, PowerBI, Stata"
+                      placeholder="e.g. Python, R, SQL, Power BI, Stata"
                       className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-white/10 dark:bg-gray-950 dark:text-white"
                     />
                     <p className="mt-2 text-xs leading-5 text-gray-500 dark:text-gray-500">
@@ -335,69 +334,78 @@ export function RegisterOrganizations() {
                     </select>
                   </div>
                 </div>
+              </div>
+            </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="delivery"
-                      className="mb-2 block text-sm font-semibold"
-                    >
-                      Preferred delivery *
-                    </label>
-                    <select
-                      id="delivery"
-                      required
-                      value={form.delivery}
-                      onChange={(e) => updateField("delivery", e.target.value)}
-                      className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm outline-none transition focus:border-blue-500 dark:border-white/10 dark:bg-gray-950 dark:text-white"
-                    >
-                      <option value="">Select delivery</option>
-                      <option>In-person</option>
-                      <option>Online</option>
-                      <option>Hybrid</option>
-                      <option>Not yet decided</option>
-                    </select>
-                  </div>
+            {/* Training Preferences */}
+            <div>
+              <h3 className={SECTION_STYLES}>Training Preferences</h3>
 
-                  <div>
-                    <label
-                      htmlFor="schedule"
-                      className="mb-2 block text-sm font-semibold"
-                    >
-                      Preferred schedule
-                    </label>
-                    <input
-                      id="schedule"
-                      value={form.schedule}
-                      onChange={(e) => updateField("schedule", e.target.value)}
-                      placeholder="e.g. November 2026"
-                      className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 dark:border-white/10 dark:bg-gray-950 dark:text-white"
-                    />
-                  </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="delivery"
+                    className="mb-2 block text-sm font-semibold"
+                  >
+                    Preferred delivery *
+                  </label>
+                  <select
+                    id="delivery"
+                    required
+                    value={form.delivery}
+                    onChange={(e) => updateField("delivery", e.target.value)}
+                    className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm outline-none transition focus:border-blue-500 dark:border-white/10 dark:bg-gray-950 dark:text-white"
+                  >
+                    <option value="">Select delivery</option>
+                    <option>In-person</option>
+                    <option>Online</option>
+                    <option>Hybrid</option>
+                    <option>Not yet decided</option>
+                  </select>
                 </div>
 
                 <div>
                   <label
-                    htmlFor="requirements"
+                    htmlFor="schedule"
                     className="mb-2 block text-sm font-semibold"
                   >
-                    Tell us about your requirements *
+                    Preferred schedule
                   </label>
-                  <textarea
-                    id="requirements"
-                    required
-                    rows={5}
-                    value={form.requirements}
-                    onChange={(e) =>
-                      updateField("requirements", e.target.value)
-                    }
-                    placeholder="Describe your organisation's training objectives, the capabilities you want your team to develop, preferred topics or any other requirements."
-                    className="w-full resize-y rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm leading-6 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-white/10 dark:bg-gray-950 dark:text-white"
+                  <input
+                    id="schedule"
+                    value={form.schedule}
+                    onChange={(e) => updateField("schedule", e.target.value)}
+                    placeholder="e.g. November 2026"
+                    className="w-full rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 dark:border-white/10 dark:bg-gray-950 dark:text-white"
                   />
                 </div>
               </div>
             </div>
 
+            {/* Training Objectives */}
+            <div>
+              <h3 className={SECTION_STYLES}>Training Objectives</h3>
+
+              <div>
+                <label
+                  htmlFor="requirements"
+                  className="mb-2 block text-sm font-semibold"
+                >
+                  Tell us about your requirements *
+                </label>
+                <textarea
+                  id="requirements"
+                  required
+                  rows={7}
+                  value={form.requirements}
+                  onChange={(e) => updateField("requirements", e.target.value)}
+                  placeholder="Describe your organisation's training objectives, the capabilities you want your team to develop, preferred topics or any other requirements."
+                  className="w-full resize-y rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm leading-6 outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-white/10 dark:bg-gray-950 dark:text-white"
+                />
+              </div>
+            </div>
+
+            {/* Submission Message */}
             {formMessage && (
               <div
                 role="status"
@@ -407,19 +415,24 @@ export function RegisterOrganizations() {
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/15 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {submitting ? "Submitting enquiry..." : "Submit Training Enquiry"}
-              {!submitting && <ArrowRight className="h-4 w-4" />}
-            </button>
+            {/* Submit */}
+            <div>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/15 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {submitting
+                  ? "Submitting enquiry..."
+                  : "Submit Training Enquiry"}
+                {!submitting && <ArrowRight className="h-4 w-4" />}
+              </button>
 
-            <p className="text-center text-sm italic leading-5 text-gray-500 dark:text-gray-500">
-              Submitting this form allows our team to contact you about your
-              organisation's training requirements.
-            </p>
+              <p className="mt-4 text-center text-sm italic leading-5 text-gray-500 dark:text-gray-500">
+                Submitting this form allows our team to contact you about your
+                organisation's training requirements.
+              </p>
+            </div>
           </form>
         </div>
       </div>
