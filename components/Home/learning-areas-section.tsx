@@ -6,7 +6,7 @@ import { learningAreas } from "@/data/learning-areas";
 
 export default function LearningAreasSection() {
   return (
-    <section className="bg-slate-50 py-24 dark:bg-slate-900">
+    <section className="bg-slate-100/75 py-24 dark:bg-slate-900">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">

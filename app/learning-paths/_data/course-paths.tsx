@@ -414,34 +414,122 @@ const trainerProfiles: Omit<Trainer, "courses">[] = [
   },
 ];
 
-const companyLogos: CompanyLogo[] = [
+export const companyLogos: CompanyLogo[] = [
   {
-    name: "Microsoft",
-    image: "/images/logos/icons-toptal.png",
+    name: "APHRC",
+    image: "/images/client-logos/aphrc.png",
+  },
+  {
+    name: "Bank of Uganda",
+    image: "/images/client-logos/bank-uganda.png",
+  },
+  {
+    name: "Care International",
+    image: "/images/client-logos/care.png",
+  },
+  {
+    name: "MoH Gambia",
+    image: "/images/client-logos/gambia.jpg",
+  },
+  {
+    name: "Gatsby",
+    image: "/images/client-logos/gatsby.jpeg",
+  },
+  {
+    name: "IFRC",
+    image: "/images/client-logos/ifrc.png",
+  },
+  {
+    name: "JKUAT",
+    image: "/images/client-logos/jkuat.png",
+  },
+  {
+    name: "Kabete",
+    image: "/images/client-logos/kabete.png",
+  },
+  {
+    name: "KEBS",
+    image: "/images/client-logos/kebs.png",
+  },
+  {
+    name: "KEMRI",
+    image: "/images/client-logos/kemri.png",
+  },
+  {
+    name: "KeNHA",
+    image: "/images/client-logos/kenha.png",
+  },
+  {
+    name: "Kenyatta",
+    image: "/images/client-logos/kenyatta.png",
+  },
+  {
+    name: "KNEC",
+    image: "/images/client-logos/knec.png",
+  },
+  {
+    name: "Makerere",
+    image: "/images/client-logos/makerere.png",
+  },
+  {
+    name: "MSF",
+    image: "/images/client-logos/msf.webp",
+  },
+  {
+    name: "OneAcreFund",
+    image: "/images/client-logos/oneacre.png",
   },
   {
     name: "Safaricom",
-    image: "/images/logos/safaricom.png",
+    image: "/images/client-logos/safaricom.png",
   },
   {
-    name: "Safaricom",
-    image: "/images/logos/safaricom.png",
+    name: "Save the Children International",
+    image: "/images/client-logos/save.png",
   },
   {
-    name: "Safaricom",
-    image: "/images/logos/safaricom.png",
+    name: "PAUSTI",
+    image: "/images/client-logos/pausti.png",
   },
   {
-    name: "Safaricom",
-    image: "/images/logos/safaricom.png",
+    name: "South Sudan Redcross",
+    image: "/images/client-logos/ssrc.png",
   },
   {
-    name: "Jubilee",
-    image: "/images/logos/jubilee.png",
+    name: "Tanzania National Bureau of Statistics",
+    image: "/images/client-logos/tnbs.png",
   },
   {
-    name: "NVIDIA",
-    image: "/images/logos/dalberg-data-insights.png",
+    name: "UNHABITAT",
+    image: "/images/client-logos/unhabitat.png",
+  },
+  {
+    name: "UNICEF",
+    image: "/images/client-logos/unicef.png",
+  },
+  {
+    name: "UNRWA",
+    image: "/images/client-logos/unrwa.png",
+  },
+  {
+    name: "UoN",
+    image: "/images/client-logos/uon.png",
+  },
+  {
+    name: "UoZ",
+    image: "/images/client-logos/uoz.png",
+  },
+  {
+    name: "USA-Zambia",
+    image: "/images/client-logos/usa-zambia-seal.png",
+  },
+  {
+    name: "WFP",
+    image: "/images/client-logos/wfp.png",
+  },
+  {
+    name: "World Bank",
+    image: "/images/client-logos/worldbank.png",
   },
 ];
 

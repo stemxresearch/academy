@@ -6,6 +6,8 @@ import HeroSection from "@/components/Home/hero-section";
 import IntroductionSection from "@/components/Home/introduction-section";
 import LearningApproachSection from "@/components/Home/learning-approach-section";
 import LearningAreasSection from "@/components/Home/learning-areas-section";
+import { CareerDestinations } from "@/components/Includes/LogosDestinations";
+import { companyLogos } from "./learning-paths/_data/course-paths";
 
 export default function HomePage() {
   return (
@@ -13,6 +15,7 @@ export default function HomePage() {
         <HeroSection />
         <IntroductionSection />
         <LearningAreasSection />
+        <CareerDestinations companies={companyLogos} />
         <FeaturedCoursesSection />
         {/* <LearningApproachSection /> */}
         <EngagementProcess />

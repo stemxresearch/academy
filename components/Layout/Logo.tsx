@@ -18,7 +18,7 @@ export default function StackGineerLogo({ brand = "company" }: BrandProps) {
       : brand;
 
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5">
+    <div className="inline-flex items-center gap-2.5">
       <div>
         <div className="text-xl font-semibold">
           <span className="text-sky-600">{firstPart}</span>
@@ -35,6 +35,6 @@ export default function StackGineerLogo({ brand = "company" }: BrandProps) {
           </div>
         )}
       </div>
-    </Link>
+    </div>
   );
 }

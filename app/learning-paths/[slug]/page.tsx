@@ -20,6 +20,7 @@ import { getLearningPath, learningPaths } from "../_data/course-paths";
 import { getCourseDetail } from "../_data/course-catalog";
 import CourseCurriculum from "../_components/course-curriculum";
 import HeroSection from "@/components/Sections/AcademyHeroSection";
+import { CareerDestinations } from "@/components/Includes/LogosDestinations";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -562,36 +563,7 @@ async function LearningPathContent({ params }: PageProps) {
       </section>
 
       {/* Illustrative company logos */}
-      <section className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto max-w-5xl px-6 py-16 lg:px-8 lg:py-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
-              Career destinations
-            </p>
-
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-              Where our learners work
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-            {path.companies.map((company) => (
-              <div
-                key={company.name}
-                className="flex items-center justify-center rounded-xl dark:border-slate-800 dark:bg-slate-900"
-              >
-                <Image
-                  src={company.image}
-                  alt={`${company.name} logo`}
-                  width={140}
-                  height={48}
-                  className="w-auto max-w-full object-contain"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CareerDestinations companies={path.companies} />
 
       {/* FAQs */}
       <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-20">
