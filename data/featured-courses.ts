@@ -7,15 +7,15 @@ export const featuredCourses = [
     title: "Python Programming for Scientific and Data Applications",
     level: "Intermediate",
     duration: "2 Weeks",
-    href: "/learning-paths/python-programming-for-scientific-and-data-applications",
+    href: "/learning-paths/python-programming-and-data-analytics",
     icon: FaPython,
   },
   {
     category: "Data Engineering & Analytics",
-    title: "Professional Business Intelligence Engineering with Microsoft Power BI",
+    title: "Business Intelligence and Dashboard Engineering",
     level: "Advanced",
     duration: "4 Weeks",
-    href: "/learning-paths/professional-business-intelligence-engineering-with-microsoft-power-bi",
+    href: "/learning-paths/business-intelligence-and-dashboard-engineering",
     icon: BarChart3Icon,
   },
   {

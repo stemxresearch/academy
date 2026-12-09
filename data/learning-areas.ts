@@ -44,7 +44,7 @@ export const learningAreas = [
     description:
       "Develop professional business intelligence, data modelling, analytics and enterprise reporting capabilities using Microsoft Power BI.",
     icon: Code2,
-    courses: "Python, SQL",
+    courses: "Excel, Power Query, Power Pivot, DAX, Power BI",
     href: "/learning-paths/business-intelligence-and-dashboard-engineering",
   },
   {

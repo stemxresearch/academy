@@ -142,7 +142,7 @@ const baseLearningPaths: Omit<LearningPath, SectionType>[] = [
       "Enterprise Business Intelligence Automation and Integration",
     ],
     capstone:
-      "Design, develop and deploy an end-to-end enterprise business intelligence solution using Microsoft Excel, Power Query, Power Pivot, Power BI, DAX and SQL. Integrate multiple data sources, develop analytical data models, build interactive dashboards, implement enterprise reporting and automate business intelligence workflows.",
+      "Design, develop and deploy an end-to-end enterprise business intelligence solution using Microsoft Excel, Power Query, Power Pivot, Power BI, and DAX. Integrate multiple data sources, develop analytical data models, build interactive dashboards, implement enterprise reporting and automate business intelligence workflows.",
     outcome:
       "Equip learners to develop complete business intelligence solutions; prepare and transform data using Power Query; design analytical data models using Power Pivot; develop interactive reports and dashboards using Power BI; implement advanced analytical calculations using DAX; integrate relational databases; and deploy, automate and maintain enterprise reporting solutions.",
   },

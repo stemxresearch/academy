@@ -645,14 +645,14 @@ async function LearningPathContent({ params }: PageProps) {
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-64">
             <Link
               href={path.details.registration}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-4 text-sm font-bold text-slate-950 transition hover:bg-slate-200"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-3 text-sm font-bold text-slate-950 transition hover:bg-slate-200"
             >
               Register for Programme <ArrowRight className="h-4 w-4" />
             </Link>
 
             <Link
               href={path.details.inquiry}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
               Request Programme Information
             </Link>

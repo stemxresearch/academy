@@ -25,7 +25,7 @@ export default function LearningAreasSection() {
           </div>
 
           <Link
-            href="/courses"
+            href="/learning-paths"
             className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-700 transition hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
           >
             View All Courses
