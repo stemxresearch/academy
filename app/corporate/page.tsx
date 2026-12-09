@@ -20,6 +20,7 @@ import {
   Layers3,
 } from "lucide-react";
 import HeroSection from "@/components/Sections/AcademyHeroSection";
+import { CONST_COMPANY } from "@/config/company";
 
 const audiences = [
   {
@@ -286,11 +287,12 @@ export default function CorporatePage() {
               institutional growth, innovation and long-term competitiveness.
             </p>
             <p>
-              STACKGINEER Academy works with organisations and institutions to
-              design and deliver professional training programmes that address
-              real technical skills requirements. Our approach emphasises
-              practical knowledge, structured learning and the application of
-              engineering principles to real-world challenges.
+              {CONST_COMPANY.company.brandName} Academy works with organisations
+              and institutions to design and deliver professional training
+              programmes that address real technical skills requirements. Our
+              approach emphasises practical knowledge, structured learning and
+              the application of engineering principles to real-world
+              challenges.
             </p>
             <p>
               Whether you are developing an existing workforce, preparing

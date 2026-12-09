@@ -6,7 +6,7 @@ import ProcessFlow from "./ProcessFlow";
 export function EngagementProcess() {
   return (
     <div id="process">
-      <section className="bg-slate-50 px-4 py-8 dark:bg-slate-900 md:px-8 md:py-12">
+      <section className="bg-slate-50 px-4 py-12 dark:bg-slate-900 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
             {/* LEFT: STICKY SECTION INTRODUCTION — FORCED WITH TAILWIND ONLY */}
@@ -43,7 +43,7 @@ export function EngagementProcess() {
           </div>
         </div>
       </section>
-      <section className="bg-slate-50 px-4 pb-8 dark:bg-slate-900 md:px-8 md:pb-12">
+      <section className="bg-slate-50 px-4 pb-12 dark:bg-slate-900 md:px-8 md:pb-20">
         <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-slate-900/80 dark:shadow-black/20 sm:p-10">
           <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-sky-500/10 blur-3xl" />
 

@@ -49,6 +49,13 @@ export async function generateMetadata({
   };
 }
 
+const foundationalCourses = [
+  "Software Development Tools",
+  "Python Programming & Data Analytics",
+  "R Programming & Data Analytics",
+  "Business Intelligence & Dashboard Engineering",
+];
+
 export default function LearningPathPage({ params }: PageProps) {
   return (
     <Suspense fallback={<LearningPathLoading />}>
@@ -260,7 +267,7 @@ async function LearningPathContent({ params }: PageProps) {
 
             <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-5 dark:border-amber-900/60 dark:bg-amber-950/30">
               <h3 className="font-semibold text-amber-950 dark:text-amber-200">
-                Important: This Learning Path Requires Serious Commitment
+                Before You Enroll: Understand the Commitment Required
               </h3>
 
               <p className="mt-2 text-sm leading-6 text-amber-900 dark:text-amber-100/80">
@@ -296,6 +303,11 @@ async function LearningPathContent({ params }: PageProps) {
                 <li>
                   Are unwilling to take responsibility for their own learning
                   and professional development.
+                </li>
+                <li className="font-semibold italic">
+                  Expect AI tools to replace active learning, independent
+                  thinking, and hands-on practice rather than using them as aids
+                  to support understanding and problem-solving.
                 </li>
               </ul>
 
@@ -347,15 +359,15 @@ async function LearningPathContent({ params }: PageProps) {
 
                 <div>
                   <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
-                    {path.title === "Software Development Tools"
+                    {foundationalCourses.includes(path.title)
                       ? `Entry Requirement${path.prerequisites?.length == 1 ? "" : "s"}`
                       : `Prerequisite Course${path.prerequisites?.length == 1 ? "" : "s"}`}
                   </h2>
 
                   <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
-                    {path.title === "Software Development Tools"
-                      ? `Learners should possess the following foundational technical knowledge, personal attributes and professional skills before beginning this learning path.`
-                      : `Learners are expected to have completed the following course${path.prerequisites?.length == 1 ? "" : "s"} or possess equivalent knowledge and skills before beginning this learning path.`}
+                    {foundationalCourses.includes(path.title)
+                      ? `This learning path assumes a foundation in the technical knowledge, personal attributes and professional skills outlined below.`
+                      : `The course${path.prerequisites?.length == 1 ? "" : "s"} shown provide the foundational knowledge and skills needed to progress successfully through this learning path.`}
                   </p>
 
                   <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-900/60 dark:bg-amber-950/30">
@@ -363,7 +375,7 @@ async function LearningPathContent({ params }: PageProps) {
                       Mandatory Requirement
                     </p>
                     <p className="mt-2 text-sm leading-6 text-amber-800 dark:text-amber-200">
-                      {path.title === "Software Development Tools"
+                      {foundationalCourses.includes(path.title)
                         ? `Learners must satisfy these entry requirement${path.prerequisites?.length == 1 ? "" : "s"} before enrolling in this learning path.`
                         : `Learners must complete these prerequisite course${path.prerequisites?.length == 1 ? "" : "s"} or demonstrate equivalent knowledge and competence before enrolling in this learning path.`}
                     </p>
@@ -474,7 +486,7 @@ async function LearningPathContent({ params }: PageProps) {
               className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="grid sm:grid-cols-[190px_minmax(0,1fr)]">
-                <div className="relative min-h-57.5 bg-slate-100 dark:bg-slate-800">
+                <div className="relative bg-slate-100 dark:bg-slate-800">
                   <Image
                     src={trainer.image}
                     alt={trainer.name}
@@ -494,16 +506,16 @@ async function LearningPathContent({ params }: PageProps) {
                     {trainer.bio}
                   </div>
 
-                  <Link
+                  {/* <Link
                     href={trainer.linkToFullProfile}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-slate-900 transition hover:text-slate-600 dark:text-slate-100 dark:hover:text-slate-300"
                   >
                     View Full Profile <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  </Link> */}
                 </div>
               </div>
 
-              <div className="border-t border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-950/50">
+              <div className="h-full flex-1 border-t border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-950/50">
                 <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-600 dark:text-slate-400">
                   Courses handled
                 </h4>

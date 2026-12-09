@@ -1,9 +1,19 @@
+import Image from "next/image";
 import { learningFormats } from "@/data/learning-formats";
 
 export default function DeliveryModesSection() {
   return (
-    <section className="relative overflow-hidden bg-slate-50 py-24 dark:bg-slate-950">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section className="relative overflow-hidden bg-slate-100 py-24 dark:bg-slate-950">
+      <Image
+        src="/images/general/bg/bg-deliver.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-white/80 dark:bg-slate-950/80" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Section heading */}
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700 dark:text-blue-400">

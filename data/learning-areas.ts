@@ -24,13 +24,31 @@ export const learningAreas = [
     number: "02",
     title: "Python Programming & Data Analytics",
     description:
-      "Develop strong programming foundations through practical, structured engineering instruction.",
+      "Build professional Python programming, scientific computing and data analysis capabilities.",
     icon: Code2,
-    courses: "Python, SQL",
+    courses: "Python, Numpy, Pandas, Scipy, Statsmodels, Scikit-learn, Matplotlib, Seaborn, Quarto",
     href: "/learning-paths/python-programming-and-data-analytics",
   },
   {
     number: "03",
+    title: "R Programming & Data Analytics",
+    description:
+      "Build professional R programming, statistical computing and data analysis capabilities.",
+    icon: Code2,
+    courses: "R, dplyr, tidyr, gt, gtsummary, arsenal, tableby, ggplot2, Quarto",
+    href: "/learning-paths/r-programming-and-data-analytics",
+  },
+  {
+    number: "04",
+    title: "Business Intelligence & Dashboard Engineering",
+    description:
+      "Develop professional business intelligence, data modelling, analytics and enterprise reporting capabilities using Microsoft Power BI.",
+    icon: Code2,
+    courses: "Python, SQL",
+    href: "/learning-paths/business-intelligence-and-dashboard-engineering",
+  },
+  {
+    number: "05",
     title: "Modern Web Development",
     description:
       "Build the foundations of modern web interfaces using industry-standard web technologies.",
@@ -39,7 +57,7 @@ export const learningAreas = [
     href: "/learning-paths/modern-web-development",
   },
   {
-    number: "04",
+    number: "06",
     title: "Frontend Engineering",
     description:
       "Engineer responsive, maintainable and type-safe frontend applications and interfaces.",
@@ -48,7 +66,7 @@ export const learningAreas = [
     href: "/learning-paths/frontend-engineering",
   },
   {
-    number: "05",
+    number: "07",
     title: "Backend Engineering",
     description:
       "Design secure, reliable and high-performance backend services and API platforms.",
@@ -57,7 +75,7 @@ export const learningAreas = [
     href: "/learning-paths/backend-engineering",
   },
   {
-    number: "06",
+    number: "08",
     title: "Cloud, DevOps & Infrastructure",
     description:
       "Build, automate, deploy and operate production-grade software infrastructure.",
@@ -66,7 +84,7 @@ export const learningAreas = [
     href: "/learning-paths/cloud-devops-and-infrastructure-engineering",
   },
   {
-    number: "07",
+    number: "09",
     title: "Product & Platform Engineering",
     description:
       "Bring frontend, backend, databases and infrastructure together to engineer complete software products.",
@@ -75,7 +93,7 @@ export const learningAreas = [
     href: "/learning-paths/product-and-platform-engineering",
   },
   {
-    number: "08",
+    number: "10",
     title: "Mobile Application Engineering",
     description:
       "Build cross-platform mobile applications for Android and iOS using modern development frameworks.",
@@ -84,7 +102,7 @@ export const learningAreas = [
     href: "/learning-paths/mobile-application-engineering",
   },
   {
-    number: "09",
+    number: "11",
     title: "Software Libraries & SDKs",
     description:
       "Engineer reusable Python software libraries, and production-ready SDKs.",
