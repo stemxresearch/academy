@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, GraduationCap } from "lucide-react";
 
 import { courseData } from "../_data/organizations";
@@ -23,7 +24,10 @@ const initialForm = {
 type SelectionType = "learningPath" | "singleCourse";
 
 export function RegisterIndividuals() {
+  const searchParams = useSearchParams();
+
   const [form, setForm] = useState(initialForm);
+
   const [selectionType, setSelectionType] =
     useState<SelectionType>("learningPath");
 
@@ -31,6 +35,38 @@ export function RegisterIndividuals() {
   const [formMessage, setFormMessage] = useState("");
 
   const publishedCourses = getPublishedCourses();
+
+  // Populate registration form using URL parameters
+  useEffect(() => {
+    const type = searchParams.get("type");
+    const course = searchParams.get("course");
+
+    const validSelectionType: SelectionType =
+      type === "singleCourse" ? "singleCourse" : "learningPath";
+
+    const availableCourses =
+      validSelectionType === "learningPath"
+        ? courseData.map((path) => path.title)
+        : publishedCourses.map((item) => item.title);
+
+    const selectedCourse =
+      course &&
+      (availableCourses.includes(course) || course === "Other / Not sure")
+        ? course
+        : "";
+
+    setSelectionType(validSelectionType);
+
+    setForm((prev) => ({
+      ...prev,
+      fullName: searchParams.get("fullName") || prev.fullName,
+      organization:
+        searchParams.get("organization") || prev.organization,
+      email: searchParams.get("email") || prev.email,
+      phone: searchParams.get("phone") || prev.phone,
+      courseName: selectedCourse || prev.courseName,
+    }));
+  }, [searchParams, publishedCourses]);
 
   const updateField = (
     field: keyof typeof initialForm,
@@ -124,9 +160,10 @@ export function RegisterIndividuals() {
             </h2>
 
             <p className="mb-10 leading-relaxed text-slate-300">
-              Take the next step in your software engineering journey. Register
-              for a structured learning path or choose an individual course
-              based on your professional development goals.
+              Take the next step in your software engineering journey.
+              Register for a structured learning path or choose an
+              individual course based on your professional development
+              goals.
             </p>
 
             <div className="space-y-6">
@@ -136,7 +173,9 @@ export function RegisterIndividuals() {
                   size={20}
                 />
                 <div>
-                  <h3 className="font-semibold">Structured Learning Paths</h3>
+                  <h3 className="font-semibold">
+                    Structured Learning Paths
+                  </h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-400">
                     Follow a progressive curriculum designed to develop
                     practical, professional engineering capabilities.
@@ -166,7 +205,8 @@ export function RegisterIndividuals() {
                 <div>
                   <h3 className="font-semibold">Flexible Learning</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-400">
-                    Choose a suitable delivery format and learning schedule.
+                    Choose a suitable delivery format and learning
+                    schedule.
                   </p>
                 </div>
               </div>
@@ -174,8 +214,8 @@ export function RegisterIndividuals() {
 
             <div className="mt-12 border-t border-slate-700 pt-6">
               <p className="text-sm leading-relaxed text-slate-400">
-                Complete the registration form and our team will contact you to
-                discuss your learning requirements.
+                Complete the registration form and our team will contact
+                you to discuss your learning requirements.
               </p>
             </div>
           </div>
@@ -184,31 +224,37 @@ export function RegisterIndividuals() {
         {/* Registration Form */}
         <div className="lg:col-span-7">
           <div className="mb-8">
-            
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
               Register for Training
             </h2>
 
             <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-400">
-              Tell us about yourself and the skills you would like to develop.
+              Tell us about yourself and the skills you would like to
+              develop.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Personal Information */}
             <div>
-              <h3 className={SECTION_STYLES}>Personal Information</h3>
+              <h3 className={SECTION_STYLES}>
+                Personal Information
+              </h3>
+
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="fullName" className={labelClass}>
                     Full Name
                   </label>
+
                   <input
                     id="fullName"
                     type="text"
                     required
                     value={form.fullName}
-                    onChange={(e) => updateField("fullName", e.target.value)}
+                    onChange={(e) =>
+                      updateField("fullName", e.target.value)
+                    }
                     placeholder="Enter your full name"
                     className={inputClass}
                   />
@@ -218,11 +264,12 @@ export function RegisterIndividuals() {
                   <label htmlFor="organization" className={labelClass}>
                     Organization
                   </label>
+
                   <input
                     id="organization"
                     type="text"
                     required
-                    value={form.fullName}
+                    value={form.organization}
                     onChange={(e) =>
                       updateField("organization", e.target.value)
                     }
@@ -235,12 +282,15 @@ export function RegisterIndividuals() {
                   <label htmlFor="email" className={labelClass}>
                     Email Address
                   </label>
+
                   <input
                     id="email"
                     type="email"
                     required
                     value={form.email}
-                    onChange={(e) => updateField("email", e.target.value)}
+                    onChange={(e) =>
+                      updateField("email", e.target.value)
+                    }
                     placeholder="you@example.com"
                     className={inputClass}
                   />
@@ -250,12 +300,15 @@ export function RegisterIndividuals() {
                   <label htmlFor="phone" className={labelClass}>
                     Phone Number
                   </label>
+
                   <input
                     id="phone"
                     type="tel"
                     required
                     value={form.phone}
-                    onChange={(e) => updateField("phone", e.target.value)}
+                    onChange={(e) =>
+                      updateField("phone", e.target.value)
+                    }
                     placeholder="+254 700 000 000"
                     className={inputClass}
                   />
@@ -265,7 +318,9 @@ export function RegisterIndividuals() {
 
             {/* Learning Requirements */}
             <div>
-              <h3 className={SECTION_STYLES}>Learning Requirements</h3>
+              <h3 className={SECTION_STYLES}>
+                Learning Requirements
+              </h3>
 
               {/* Selection Type */}
               <div className="mb-5">
@@ -276,7 +331,9 @@ export function RegisterIndividuals() {
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
-                    onClick={() => handleSelectionChange("learningPath")}
+                    onClick={() =>
+                      handleSelectionChange("learningPath")
+                    }
                     aria-pressed={selectionType === "learningPath"}
                     className={`rounded-lg border px-4 py-1 text-sm font-semibold transition ${
                       selectionType === "learningPath"
@@ -292,7 +349,9 @@ export function RegisterIndividuals() {
 
                   <button
                     type="button"
-                    onClick={() => handleSelectionChange("singleCourse")}
+                    onClick={() =>
+                      handleSelectionChange("singleCourse")
+                    }
                     aria-pressed={selectionType === "singleCourse"}
                     className={`rounded-lg border px-4 py-1 text-sm font-semibold transition ${
                       selectionType === "singleCourse"
@@ -320,7 +379,9 @@ export function RegisterIndividuals() {
                   id="courseName"
                   required
                   value={form.courseName}
-                  onChange={(e) => updateField("courseName", e.target.value)}
+                  onChange={(e) =>
+                    updateField("courseName", e.target.value)
+                  }
                   className={inputClass}
                 >
                   <option value="">
@@ -336,12 +397,17 @@ export function RegisterIndividuals() {
                         </option>
                       ))
                     : publishedCourses.map((course) => (
-                        <option key={course.slug} value={course.title}>
+                        <option
+                          key={course.slug}
+                          value={course.title}
+                        >
                           {course.title}
                         </option>
                       ))}
 
-                  <option value="Other / Not sure">Other / Not sure</option>
+                  <option value="Other / Not sure">
+                    Other / Not sure
+                  </option>
                 </select>
 
                 <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
@@ -361,14 +427,18 @@ export function RegisterIndividuals() {
                     id="experience"
                     required
                     value={form.experience}
-                    onChange={(e) => updateField("experience", e.target.value)}
+                    onChange={(e) =>
+                      updateField("experience", e.target.value)
+                    }
                     className={inputClass}
                   >
                     <option value="">Select experience level</option>
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
                     <option value="Advanced">Advanced</option>
-                    <option value="Professional">Working Professional</option>
+                    <option value="Professional">
+                      Working Professional
+                    </option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
@@ -394,7 +464,9 @@ export function RegisterIndividuals() {
 
             {/* Learning Preferences */}
             <div>
-              <h3 className={SECTION_STYLES}>Learning Preferences</h3>
+              <h3 className={SECTION_STYLES}>
+                Learning Preferences
+              </h3>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -406,7 +478,9 @@ export function RegisterIndividuals() {
                     id="delivery"
                     required
                     value={form.delivery}
-                    onChange={(e) => updateField("delivery", e.target.value)}
+                    onChange={(e) =>
+                      updateField("delivery", e.target.value)
+                    }
                     className={inputClass}
                   >
                     <option value="">Select delivery mode</option>
@@ -414,7 +488,9 @@ export function RegisterIndividuals() {
                     <option value="Live Online">Live Online</option>
                     <option value="Blended">Blended</option>
                     <option value="Self-Paced">Self-Paced</option>
-                    <option value="Not yet decided">Not yet decided</option>
+                    <option value="Not yet decided">
+                      Not yet decided
+                    </option>
                   </select>
                 </div>
 
@@ -427,7 +503,9 @@ export function RegisterIndividuals() {
                     id="schedule"
                     required
                     value={form.schedule}
-                    onChange={(e) => updateField("schedule", e.target.value)}
+                    onChange={(e) =>
+                      updateField("schedule", e.target.value)
+                    }
                     className={inputClass}
                   >
                     <option value="">Select preferred schedule</option>
@@ -435,7 +513,9 @@ export function RegisterIndividuals() {
                     <option value="Weekends">Weekends</option>
                     <option value="Evenings">Evenings</option>
                     <option value="Flexible">Flexible</option>
-                    <option value="Not yet decided">Not yet decided</option>
+                    <option value="Not yet decided">
+                      Not yet decided
+                    </option>
                   </select>
                 </div>
               </div>
@@ -443,7 +523,9 @@ export function RegisterIndividuals() {
 
             {/* Learning Objectives */}
             <div>
-              <h3 className={SECTION_STYLES}>Learning Objectives</h3>
+              <h3 className={SECTION_STYLES}>
+                Learning Objectives
+              </h3>
 
               <div>
                 <label htmlFor="goals" className={labelClass}>
@@ -454,7 +536,9 @@ export function RegisterIndividuals() {
                   id="goals"
                   rows={7}
                   value={form.goals}
-                  onChange={(e) => updateField("goals", e.target.value)}
+                  onChange={(e) =>
+                    updateField("goals", e.target.value)
+                  }
                   placeholder="Briefly describe your learning objectives, career goals or specific skills you would like to develop..."
                   className={inputClass}
                 />
@@ -478,14 +562,17 @@ export function RegisterIndividuals() {
                 disabled={submitting}
                 className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-sky-600 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
-                {submitting ? "Submitting..." : "Submit Registration"}
+                {submitting
+                  ? "Submitting..."
+                  : "Submit Registration"}
+
                 {!submitting && <ArrowRight size={18} />}
               </button>
 
               <p className="mt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                By submitting this form, you are expressing interest in training
-                with STACKGINEER Academy. Our team will contact you to discuss
-                the next steps.
+                By submitting this form, you are expressing interest
+                in training with STACKGINEER Academy. Our team will
+                contact you to discuss the next steps.
               </p>
             </div>
           </form>
