@@ -661,7 +661,7 @@ export default function AboutPage() {
             <div className="flex flex-col gap-4">
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#d96910]"
+                className="inline-flex items-center justify-center gap-3 rounded-md bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
               >
                 Explore Courses
                 <ArrowRight className="h-4 w-4" />
@@ -669,7 +669,7 @@ export default function AboutPage() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-3 rounded-md border border-white/25 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-3 rounded-md border border-white/25 px-7 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Contact Us
                 <ArrowUpRight className="h-4 w-4" />

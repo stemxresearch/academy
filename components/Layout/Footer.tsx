@@ -9,6 +9,7 @@ import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import StackGineerLogo from "@/components/Layout/Logo"
 import { GradientDivider } from "../Includes/GradientDivider";
+import { CONST_SOCIAL } from "@/config/socials";
 
 const footerGroups = [
   {
@@ -68,22 +69,22 @@ const footerGroups = [
 const socialLinks = [
   {
     label: "Facebook",
-    href: "https://www.facebook.com/",
+    href: CONST_SOCIAL.facebook,
     icon: FaFacebook,
   },
   {
     label: "X (Twitter)",
-    href: "https://x.com/",
+    href: CONST_SOCIAL.xTwitter,
     icon: FaXTwitter,
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/",
+    href: CONST_SOCIAL.instagram,
     icon: FaInstagram,
   },
   {
     label: "YouTube",
-    href: "https://www.youtube.com/",
+    href: CONST_SOCIAL.youtube,
     icon: FaYoutube,
   },
 ];

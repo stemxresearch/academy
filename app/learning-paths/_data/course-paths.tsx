@@ -600,8 +600,8 @@ export const learningPaths: LearningPath[] = baseLearningPaths.map(
         duration: demonstrationDurations[index],
         hours: demonstrationHours[index],
         fee: demonstrationFees[index],
-        registration: `/register?path=${path.slug}`,
-        inquiry: `/contact?subject=${encodeURIComponent(`Inquiry: ${path.title}`)}`,
+        registration: `/register/individuals?courseName=${path.slug}`,
+        inquiry: `/contact?subject=${encodeURIComponent(path.title)}`,
       },
       trainers: [
         { ...trainerProfiles[0], courses: path.courses.slice(0, midpoint) },

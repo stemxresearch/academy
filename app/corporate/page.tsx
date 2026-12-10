@@ -161,25 +161,29 @@ const process = [
     number: "01",
     title: "Initial Consultation",
     description:
-      "We engage with your institution to understand its objectives, intended participants, technical requirements and expected outcomes.",
+      "We discuss your objectives, target participants, existing capabilities and desired training outcomes.",
+    icon: Handshake,
   },
   {
     number: "02",
     title: "Programme Development",
     description:
-      "We develop a suitable training proposal covering the programme content, duration, delivery approach and implementation arrangements.",
+      "We define the curriculum, learning outcomes, delivery model, schedule and engagement structure.",
+    icon: Layers3,
   },
   {
     number: "03",
     title: "Training Delivery",
     description:
-      "We deliver the agreed programme through structured instruction, practical demonstrations, guided exercises and assessments.",
+      "Our instructors deliver structured, practical training supported by exercises and applied learning.",
+    icon: Presentation,
   },
   {
     number: "04",
     title: "Evaluation & Completion",
     description:
-      "We evaluate the training engagement and provide relevant completion documentation and feedback as agreed.",
+      "We assess learning outcomes, review programme delivery and complete the engagement.",
+    icon: CheckCircle2,
   },
 ];
 
@@ -230,7 +234,7 @@ export default function CorporatePage() {
             {/* Hero actions */}
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
-                href="/contact?type=institutional-partnership"
+                href="/register/organizations"
                 className="inline-flex items-center justify-center gap-3 rounded-full bg-[#ed791c] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#d96910]"
               >
                 Discuss an Institutional Partnership
@@ -543,36 +547,43 @@ export default function CorporatePage() {
       </section>
 
       {/* ENGAGEMENT PROCESS */}
-      <section className="px-6 py-20 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1262ad] dark:text-blue-400">
-              How We Work Together
+      <section className="bg-slate-50 py-20 dark:bg-[#0d1625] lg:py-28">
+        <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
+              How we work
             </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#09234b] dark:text-white sm:text-4xl">
-              From institutional enquiry to programme delivery.
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">
+              From training requirements to measurable learning outcomes.
             </h2>
-            <p className="mt-5 text-base leading-7 text-slate-600 dark:text-slate-400">
+            <p className="mt-5 leading-7 text-slate-600 dark:text-slate-400">
               A structured engagement process helps ensure that every programme
-              is relevant, properly planned and aligned with your institution's
-              requirements.
+              is aligned with your organisation's objectives.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((item) => (
-              <div key={item.number} className="relative">
-                <span className="text-4xl font-bold text-blue-100 dark:text-blue-950">
-                  {item.number}
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-[#09234b] dark:text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+          <div className="relative mt-16 grid gap-8 md:grid-cols-4 md:gap-5">
+            <div className="absolute left-[12%] right-[12%] top-7 hidden h-px bg-slate-300 dark:bg-white/15 md:block" />
+
+            {process.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <article key={item.number} className="relative">
+                  <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-200 bg-white text-blue-700 shadow-sm dark:border-blue-400/20 dark:bg-[#14243a] dark:text-blue-300">
+                    <Icon className="h-6 w-6" />
+                  </div>
+
+                  <p className="mt-7 text-xs font-semibold tracking-[0.2em] text-blue-600 dark:text-blue-400">
+                    STEP {item.number}
+                  </p>
+                  <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                    {item.description}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

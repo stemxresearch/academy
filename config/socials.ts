@@ -25,7 +25,7 @@ interface SocialType {
   mastodon: string;
 }
 
-const _COMPANY_NAME = BRAND_NAME_LOWER
+const _COMPANY_NAME = `${BRAND_NAME_LOWER}Academy`
 
 // Tier 1
 const CONST_LINKEDIN = `https://www.linkedin.com/company/${_COMPANY_NAME}`;
