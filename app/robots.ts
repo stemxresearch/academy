@@ -1,4 +1,4 @@
-import { CONST_COMPANY } from "@/utils/constants";
+import { CONST_COMPANY } from "@/config/company";
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {

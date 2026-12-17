@@ -1,6 +1,6 @@
+import { CONST_COMPANY } from "@/config/company";
 import { MetadataRoute } from "next";
-import { sitemap } from "./(pages)/sitemap/data/sitemapData";
-import { CONST_COMPANY } from "@/utils/constants";
+import { sitemap } from "./sitemap/data/sitemapData";
 
 interface SitemapNode {
   path?: string;
