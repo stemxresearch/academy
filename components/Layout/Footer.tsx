@@ -11,6 +11,10 @@ import StackGineerLogo from "@/components/Layout/Logo"
 import { GradientDivider } from "../Includes/GradientDivider";
 import { CONST_SOCIAL } from "@/config/socials";
 
+const tagline = CONST_COMPANY.branding.tagline;
+const separator = " of ";
+const separatorIndex = tagline.indexOf(separator);
+
 const footerGroups = [
   {
     title: "Academy",
@@ -211,11 +215,25 @@ export default function Footer() {
         {/* Copyright */}
         <div className="flex flex-col justify-between gap-4 py-2 text-sm text-slate-500 sm:m-0 sm:flex-row sm:items-center">
           <p>
-            © {CONST_YEAR.current} {CONST_COMPANY.company.brandName} Academy.
+            © {CONST_YEAR.current}{" "}
+            <Link href={"/"}>{CONST_COMPANY.company.brandName} Academy</Link>.
             All rights reserved.
           </p>
 
-          <p>{CONST_COMPANY.branding.tagline}.</p>
+          <p>
+            {separatorIndex !== -1 ? (
+              <>
+                {tagline.slice(0, separatorIndex)}
+                {" of "}
+                <a href={CONST_COMPANY.website.domainHTTPS}>
+                  {tagline.slice(separatorIndex + separator.length)}
+                </a>
+              </>
+            ) : (
+              tagline
+            )}
+            .
+          </p>
         </div>
       </div>
     </footer>
